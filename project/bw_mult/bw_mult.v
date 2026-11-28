@@ -1,3 +1,17 @@
+module full_adder_m (
+	a_i,
+	b_i,
+	c_i,
+	y_o,
+	c_o
+);
+	input wire a_i;
+	input wire b_i;
+	input wire c_i;
+	output wire y_o;
+	output wire c_o;
+	assign {c_o, y_o} = (a_i + b_i) + c_i;
+endmodule
 module bw_mult_m (
 	clk_i,
 	nrst_i,
