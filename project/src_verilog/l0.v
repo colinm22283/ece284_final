@@ -16,19 +16,21 @@ module l0 #(parameter row = 8,
   assign o_ready = full ? 0 : 1;
   assign o_full  = full ? 1 : 0;
 
-  for (i=0; i<row ; i=i+1) begin : row_num
-    fifo_depth64 #(.bw(bw)) fifo_instance (
-      .rd_clk(clk),
-      .wr_clk(clk),
-      .rd(rd_en[i]),
-      .wr(wr),
-      .o_empty(empty[i]),
-      .o_full(full[i]),
-      .in(in[bw*(i+1)-1:bw*i]),
-      .out(out[bw*(i+1)-1:bw*i]),
-      .reset(reset)
-    );
-  end
+  generate
+      for (i=0; i<row ; i=i+1) begin : row_num
+        fifo_depth64 #(.bw(bw)) fifo_instance (
+          .rd_clk(clk),
+          .wr_clk(clk),
+          .rd(rd_en[i]),
+          .wr(wr),
+          .o_empty(empty[i]),
+          .o_full(full[i]),
+          .in(in[bw*(i+1)-1:bw*i]),
+          .out(out[bw*(i+1)-1:bw*i]),
+          .reset(reset)
+        );
+      end
+  endgenerate
 
 
   always @ (posedge clk) begin

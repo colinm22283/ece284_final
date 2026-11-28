@@ -21,17 +21,19 @@ module mac_array #(parameter bw = 4,
   assign temp[psum_bw*col*1-1:psum_bw*col*0] = 0;
   assign valid = valid_temp[row*col-1:row*col-8];
 
-  for (i=1; i < row+1 ; i=i+1) begin : row_num
-    mac_row #(.bw(bw), .psum_bw(psum_bw)) mac_row_instance (
-      .clk(clk),
-      .reset(reset),
-      .in_w(in_w[bw*i-1:bw*(i-1)]),
-      .inst_w(inst_w_temp[2*i-1:2*(i-1)]),
-      .in_n(temp[psum_bw*col*i-1:psum_bw*col*(i-1)]),
-      .valid(valid_temp[col*i-1:col*(i-1)]),
-      .out_s(temp[psum_bw*col*(i+1)-1:psum_bw*col*(i)])
-    );
-  end
+  generate
+      for (i=1; i < row+1 ; i=i+1) begin : row_num
+        mac_row #(.bw(bw), .psum_bw(psum_bw)) mac_row_instance (
+          .clk(clk),
+          .reset(reset),
+          .in_w(in_w[bw*i-1:bw*(i-1)]),
+          .inst_w(inst_w_temp[2*i-1:2*(i-1)]),
+          .in_n(temp[psum_bw*col*i-1:psum_bw*col*(i-1)]),
+          .valid(valid_temp[col*i-1:col*(i-1)]),
+          .out_s(temp[psum_bw*col*(i+1)-1:psum_bw*col*(i)])
+        );
+      end
+  endgenerate
 
   always @ (posedge clk) begin
     inst_w_temp[1:0]   <= inst_w; 
