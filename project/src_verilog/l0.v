@@ -37,10 +37,10 @@ module l0 #(parameter row = 8,
    end
    else
       /////////////// version1: read all row at a time ////////////////
-      //if (rd)
-      //  rd_en <= 8'b11111111;
-      //else
-      //  rd_en <= 8'b00000000;
+      // if (rd)
+       // rd_en <= 8'b11111111;
+      // else
+       // rd_en <= 8'b00000000;
       ///////////////////////////////////////////////////////
 
       //////////////// version2: read 1 row at a time /////////////////

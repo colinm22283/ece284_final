@@ -7,10 +7,10 @@ module core_tb;
 parameter bw = 4;
 parameter psum_bw = 16;
 parameter len_kij = 9;
-parameter len_onij = 16;
+parameter len_onij = 36;
 parameter col = 8;
 parameter row = 8;
-parameter len_nij = 36;
+parameter len_nij = 64;
 
 reg clk = 0;
 reg reset = 1;
@@ -53,8 +53,8 @@ reg l0_rd;
 reg l0_wr;
 reg execute;
 reg load;
-reg [8*30:1] stringvar;
-reg [8*30:1] w_file_name;
+reg [8*50:1] stringvar;
+reg [8*50:1] w_file_name;
 wire ofifo_valid;
 wire [col*psum_bw-1:0] sfp_out;
 
@@ -105,15 +105,13 @@ initial begin
   l0_wr    = 0;
   execute  = 0;
   load     = 0;
+  acc      = 0;
 
   $dumpfile("core_tb.vcd");
   $dumpvars(0,core_tb);
 
-  x_file = $fopen("activation_tile0.txt", "r");
+  x_file = $fopen("../software/int_data/input_act.txt", "r");
   // Following three lines are to remove the first three comment lines of the file
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
 
   //////// Reset /////////
   #0.5 clk = 1'b0;   reset = 1;
@@ -143,27 +141,29 @@ initial begin
   $fclose(x_file);
   /////////////////////////////////////////////////
 
+  A_pmem = 11'b10000000000;
 
   for (kij=0; kij<9; kij=kij+1) begin  // kij loop
 
     case(kij)
-     0: w_file_name = "weight_itile0_otile0_kij0.txt";
-     1: w_file_name = "weight_itile0_otile0_kij1.txt";
-     2: w_file_name = "weight_itile0_otile0_kij2.txt";
-     3: w_file_name = "weight_itile0_otile0_kij3.txt";
-     4: w_file_name = "weight_itile0_otile0_kij4.txt";
-     5: w_file_name = "weight_itile0_otile0_kij5.txt";
-     6: w_file_name = "weight_itile0_otile0_kij6.txt";
-     7: w_file_name = "weight_itile0_otile0_kij7.txt";
-     8: w_file_name = "weight_itile0_otile0_kij8.txt";
+     0: w_file_name = "../software/int_data/weight_itile0_otile0_kij0.txt";
+     1: w_file_name = "../software/int_data/weight_itile0_otile0_kij1.txt";
+     2: w_file_name = "../software/int_data/weight_itile0_otile0_kij2.txt";
+     3: w_file_name = "../software/int_data/weight_itile0_otile0_kij3.txt";
+     4: w_file_name = "../software/int_data/weight_itile0_otile0_kij4.txt";
+     5: w_file_name = "../software/int_data/weight_itile0_otile0_kij5.txt";
+     6: w_file_name = "../software/int_data/weight_itile0_otile0_kij6.txt";
+     7: w_file_name = "../software/int_data/weight_itile0_otile0_kij7.txt";
+     8: w_file_name = "../software/int_data/weight_itile0_otile0_kij8.txt";
     endcase
     
+    $display("Using %s as the weight file", w_file_name);
 
     w_file = $fopen(w_file_name, "r");
     // Following three lines are to remove the first three comment lines of the file
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
+    // w_scan_file = $fscanf(w_file,"%s", captured_data);
+    // w_scan_file = $fscanf(w_file,"%s", captured_data);
+    // w_scan_file = $fscanf(w_file,"%s", captured_data);
 
     #0.5 clk = 1'b0;   reset = 1;
     #0.5 clk = 1'b1; 
@@ -179,58 +179,121 @@ initial begin
     #0.5 clk = 1'b0;   
     #0.5 clk = 1'b1;   
 
-
-
-
-
     /////// Kernel data writing to memory ///////
 
     A_xmem = 11'b10000000000;
 
     for (t=0; t<col; t=t+1) begin  
-      #0.5 clk = 1'b0;  w_scan_file = $fscanf(w_file,"%32b", D_xmem); WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1; 
+      #0.5 clk = 1'b0;
+      w_scan_file = $fscanf(w_file,"%32b", D_xmem);
+      WEN_xmem = 0;
+      CEN_xmem = 0;
+      if (t > 0) A_xmem = A_xmem + 1; 
+
       #0.5 clk = 1'b1;  
     end
 
     #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
     #0.5 clk = 1'b1; 
     /////////////////////////////////////
-
-
+    
+    A_xmem = 11'b10000000000;
 
     /////// Kernel data writing to L0 ///////
-    ...
-    /////////////////////////////////////
-
-
-
-    /////// Kernel loading to PEs ///////
-    ...
-    /////////////////////////////////////
-  
-
-
-    ////// provide some intermission to clear up the kernel loading ///
-    #0.5 clk = 1'b0;  load = 0; l0_rd = 0;
-    #0.5 clk = 1'b1;  
-  
-
-    for (i=0; i<10 ; i=i+1) begin
+    for (t=0; t<col; t=t+1) begin  
       #0.5 clk = 1'b0;
+
+      if (t > 0) l0_wr    = 1;
+      WEN_xmem = 1;
+      CEN_xmem = 0;
+
+      if (t > 0) A_xmem = A_xmem + 1; 
+      
       #0.5 clk = 1'b1;  
     end
+
+    #0.5 clk = 1'b0; l0_wr = 1;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+
+    #0.5 clk = 1'b0; l0_wr = 0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+    /////////////////////////////////////
+
+    /////// Kernel loading to PEs ///////
+    for (t=0; t<col; t=t+1) begin  
+      #0.5 clk = 1'b0;
+
+      l0_rd = 1;
+      load  = 1;
+
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0; load = 0; l0_rd = 1;
+    #0.5 clk = 1'b1; 
+
+    for (t=0; t<2*col; t=t+1) begin  
+        #0.5 clk = 1'b0; load = 0; l0_rd = 0;
+        #0.5 clk = 1'b1; 
+    end
+    /////////////////////////////////////
+    
     /////////////////////////////////////
 
 
 
     /////// Activation data writing to L0 ///////
-    ...
+    // A_xmem = 11'b10000000000;
+
+    // for (t=0; t<64; t=t+1) begin  
+      // #0.5 clk = 1'b0;
+      // x_scan_file = $fscanf(x_file,"%32b", D_xmem);
+      // WEN_xmem = 0;
+      // CEN_xmem = 0;
+      // if (t > 0) A_xmem = A_xmem + 1; 
+
+      // #0.5 clk = 1'b1;  
+    // end
+
+    // #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    // #0.5 clk = 1'b1; 
+
+    A_xmem = 11'b00000000000;
+
+    for (t=0; t<len_nij; t=t+1) begin  
+      #0.5 clk = 1'b0;
+
+      if (t > 0) l0_wr    = 1;
+      WEN_xmem = 1;
+      CEN_xmem = 0;
+
+      if (t > 0) A_xmem = A_xmem + 1; 
+      
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0; l0_wr = 1;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+
+    #0.5 clk = 1'b0; l0_wr = 0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
     /////////////////////////////////////
 
 
 
     /////// Execution ///////
-    ...
+    
+    for (t=0; t<len_nij + row + col; t=t+1) begin  
+      #0.5 clk = 1'b0;
+
+      l0_rd   = 1;
+      execute = 1;
+
+      #0.5 clk = 1'b1;  
+    end
+
+    l0_rd   = 0;
+    execute = 0;
     /////////////////////////////////////
 
 
@@ -238,7 +301,20 @@ initial begin
     //////// OFIFO READ ////////
     // Ideally, OFIFO should be read while execution, but we have enough ofifo
     // depth so we can fetch out after execution.
-    ...
+    #0.5 clk = 1'b0; ofifo_rd = 1;
+    #0.5 clk = 1'b1; 
+
+    for (t=0; t<len_nij; t=t+1) begin  
+      #0.5 clk = 1'b0;
+      WEN_pmem = 0;
+      CEN_pmem = 0;
+      if (t > 0) A_pmem = A_pmem + 1; 
+
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0; ofifo_rd = 0; WEN_pmem = 1;  CEN_pmem = 1; A_pmem = A_pmem + 1;
+    #0.5 clk = 1'b1; 
     /////////////////////////////////////
 
 
@@ -246,16 +322,11 @@ initial begin
 
 
   ////////// Accumulation /////////
-  out_file = $fopen("out.txt", "r");  
 
-  // Following three lines are to remove the first three comment lines of the file
-  out_scan_file = $fscanf(out_file,"%s", answer); 
-  out_scan_file = $fscanf(out_file,"%s", answer); 
-  out_scan_file = $fscanf(out_file,"%s", answer); 
+  out_file = $fopen("../software/int_data/out.txt", "r");  
+  acc_file = $fopen("../software/int_data/acc_addresses.txt", "r");  
 
   error = 0;
-
-
 
   $display("############ Verification Start during accumulation #############"); 
 
