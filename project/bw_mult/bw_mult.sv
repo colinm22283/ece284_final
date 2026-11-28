@@ -1,7 +1,6 @@
 module bw_mult_m #(
     parameter integer WIDTH = 32,
-    parameter logic [WIDTH - 1:0] STAGES = '0,
-    parameter integer EXTRA_SIZE = 0
+    parameter logic [WIDTH - 1:0] STAGES = '0
 ) (
     input  logic clk_i,
     input  logic nrst_i,
@@ -14,12 +13,10 @@ module bw_mult_m #(
     input  logic               b_unsigned_i,
     input  logic [WIDTH - 1:0] a_i,
     input  logic [WIDTH - 1:0] b_i,
-    input  logic [EXTRA_SIZE - 1:0] extra_i,
 
     output logic                   valid_o,
     input  logic                   ready_i,
-    output logic [2 * WIDTH - 1:0] y_o,
-    output logic [EXTRA_SIZE - 1:0] extra_o
+    output logic [2 * WIDTH - 1:0] y_o
 );
 
     logic [WIDTH - 1:0] ands_q     [WIDTH - 1:0];
@@ -30,9 +27,6 @@ module bw_mult_m #(
     logic [WIDTH - 2:0] carries_d  [WIDTH - 1:0];
     logic [1:0]         unsigned_q [WIDTH - 1:0];
     logic [1:0]         unsigned_d [WIDTH - 1:0];
-
-    logic [EXTRA_SIZE - 1:0] extra_q [WIDTH - 1:0];
-    logic [EXTRA_SIZE - 1:0] extra_d [WIDTH - 1:0];
 
     logic               valid                [WIDTH:0];
     logic               ready                [WIDTH:0];
@@ -51,14 +45,6 @@ module bw_mult_m #(
             assign unsigned_d[i + 1] = unsigned_q[i];
         end
     endgenerate
-
-    assign extra_d[0] = extra_i;
-    generate
-        for (genvar i = 0; i < WIDTH - 1; i++) begin
-            assign extra_d[i + 1] = extra_q[i];
-        end
-    endgenerate
-    assign extra_o = extra_q[WIDTH - 1];
 
     assign y_o[WIDTH - 1:0] = OUTPUT_GEN[WIDTH - 1].y_q;
 
@@ -155,8 +141,6 @@ module bw_mult_m #(
                         sums_q[i]     <= sums_d[i];
                         carries_q[i]  <= carries_d[i];
                         unsigned_q[i] <= unsigned_d[i];
-
-                        extra_q[i] <= extra_d[i];
                     end
                 end
             end
@@ -165,8 +149,6 @@ module bw_mult_m #(
                 assign sums_q[i]     = sums_d[i];
                 assign carries_q[i]  = carries_d[i];
                 assign unsigned_q[i] = unsigned_d[i];
-
-                assign extra_q[i] = extra_d[i];
             end
         end
     endgenerate

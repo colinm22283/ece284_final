@@ -8,16 +8,13 @@ module bw_mult_m (
 	b_unsigned_i,
 	a_i,
 	b_i,
-	extra_i,
 	valid_o,
 	ready_i,
-	y_o,
-	extra_o
+	y_o
 );
 	reg _sv2v_0;
 	parameter integer WIDTH = 32;
 	parameter [WIDTH - 1:0] STAGES = 1'sb0;
-	parameter integer EXTRA_SIZE = 0;
 	input wire clk_i;
 	input wire nrst_i;
 	input wire flush_i;
@@ -27,11 +24,9 @@ module bw_mult_m (
 	input wire b_unsigned_i;
 	input wire [WIDTH - 1:0] a_i;
 	input wire [WIDTH - 1:0] b_i;
-	input wire [EXTRA_SIZE - 1:0] extra_i;
 	output wire valid_o;
 	input wire ready_i;
 	output wire [(2 * WIDTH) - 1:0] y_o;
-	output wire [EXTRA_SIZE - 1:0] extra_o;
 	reg [WIDTH - 1:0] ands_q [WIDTH - 1:0];
 	reg [WIDTH - 1:0] ands_d [WIDTH - 1:0];
 	reg [WIDTH - 1:0] sums_q [WIDTH - 1:0];
@@ -40,8 +35,6 @@ module bw_mult_m (
 	wire [WIDTH - 2:0] carries_d [WIDTH - 1:0];
 	reg [1:0] unsigned_q [WIDTH - 1:0];
 	wire [1:0] unsigned_d [WIDTH - 1:0];
-	reg [EXTRA_SIZE - 1:0] extra_q [WIDTH - 1:0];
-	wire [EXTRA_SIZE - 1:0] extra_d [WIDTH - 1:0];
 	wire valid [WIDTH:0];
 	wire ready [WIDTH:0];
 	wire [WIDTH - 1:0] final_carries;
@@ -57,20 +50,11 @@ module bw_mult_m (
 			assign unsigned_d[i + 1] = unsigned_q[i];
 		end
 	endgenerate
-	assign extra_d[0] = extra_i;
+	assign y_o[WIDTH - 1:0] = OUTPUT_GEN[WIDTH - 1].y_q;
 	genvar _gv_i_2;
 	generate
-		for (_gv_i_2 = 0; _gv_i_2 < (WIDTH - 1); _gv_i_2 = _gv_i_2 + 1) begin : genblk2
+		for (_gv_i_2 = 0; _gv_i_2 < WIDTH; _gv_i_2 = _gv_i_2 + 1) begin : genblk2
 			localparam i = _gv_i_2;
-			assign extra_d[i + 1] = extra_q[i];
-		end
-	endgenerate
-	assign extra_o = extra_q[WIDTH - 1];
-	assign y_o[WIDTH - 1:0] = OUTPUT_GEN[WIDTH - 1].y_q;
-	genvar _gv_i_3;
-	generate
-		for (_gv_i_3 = 0; _gv_i_3 < WIDTH; _gv_i_3 = _gv_i_3 + 1) begin : genblk3
-			localparam i = _gv_i_3;
 			reg valid_q;
 			reg valid_d;
 			if (STAGES[i]) begin : genblk1
@@ -97,10 +81,10 @@ module bw_mult_m (
 			end
 		end
 	endgenerate
-	genvar _gv_i_4;
+	genvar _gv_i_3;
 	generate
-		for (_gv_i_4 = 0; _gv_i_4 < WIDTH; _gv_i_4 = _gv_i_4 + 1) begin : INPUT_GEN
-			localparam i = _gv_i_4;
+		for (_gv_i_3 = 0; _gv_i_3 < WIDTH; _gv_i_3 = _gv_i_3 + 1) begin : INPUT_GEN
+			localparam i = _gv_i_3;
 			reg [WIDTH - 1:0] a_q;
 			wire [WIDTH - 1:0] a_d;
 			reg [(WIDTH - i) - 1:0] b_q;
@@ -124,16 +108,16 @@ module bw_mult_m (
 				wire [WIDTH:1] sv2v_tmp_61209;
 				assign sv2v_tmp_61209 = a_d;
 				always @(*) a_q = sv2v_tmp_61209;
-				wire [WIDTH - _gv_i_4:1] sv2v_tmp_7685A;
+				wire [WIDTH - _gv_i_3:1] sv2v_tmp_7685A;
 				assign sv2v_tmp_7685A = b_d;
 				always @(*) b_q = sv2v_tmp_7685A;
 			end
 		end
 	endgenerate
-	genvar _gv_i_5;
+	genvar _gv_i_4;
 	generate
-		for (_gv_i_5 = 0; _gv_i_5 < WIDTH; _gv_i_5 = _gv_i_5 + 1) begin : OUTPUT_GEN
-			localparam i = _gv_i_5;
+		for (_gv_i_4 = 0; _gv_i_4 < WIDTH; _gv_i_4 = _gv_i_4 + 1) begin : OUTPUT_GEN
+			localparam i = _gv_i_4;
 			reg [i:0] y_q;
 			wire [i:0] y_d;
 			if (i != 0) begin : genblk1
@@ -145,16 +129,16 @@ module bw_mult_m (
 						y_q <= y_d;
 			end
 			else begin : genblk2
-				wire [(_gv_i_5 >= 0 ? _gv_i_5 + 1 : 1 - _gv_i_5):1] sv2v_tmp_E3941;
+				wire [(_gv_i_4 >= 0 ? _gv_i_4 + 1 : 1 - _gv_i_4):1] sv2v_tmp_E3941;
 				assign sv2v_tmp_E3941 = y_d;
 				always @(*) y_q = sv2v_tmp_E3941;
 			end
 		end
 	endgenerate
-	genvar _gv_i_6;
+	genvar _gv_i_5;
 	generate
-		for (_gv_i_6 = 0; _gv_i_6 < WIDTH; _gv_i_6 = _gv_i_6 + 1) begin : genblk6
-			localparam i = _gv_i_6;
+		for (_gv_i_5 = 0; _gv_i_5 < WIDTH; _gv_i_5 = _gv_i_5 + 1) begin : genblk5
+			localparam i = _gv_i_5;
 			if (STAGES[i]) begin : genblk1
 				always @(posedge clk_i)
 					if (ready[i] && valid[i]) begin
@@ -162,7 +146,6 @@ module bw_mult_m (
 						sums_q[i] <= sums_d[i];
 						carries_q[i] <= carries_d[i];
 						unsigned_q[i] <= unsigned_d[i];
-						extra_q[i] <= extra_d[i];
 					end
 			end
 			else begin : genblk1
@@ -178,16 +161,13 @@ module bw_mult_m (
 				wire [2:1] sv2v_tmp_FCE42;
 				assign sv2v_tmp_FCE42 = unsigned_d[i];
 				always @(*) unsigned_q[i] = sv2v_tmp_FCE42;
-				wire [EXTRA_SIZE:1] sv2v_tmp_FEF14;
-				assign sv2v_tmp_FEF14 = extra_d[i];
-				always @(*) extra_q[i] = sv2v_tmp_FEF14;
 			end
 		end
 	endgenerate
-	genvar _gv_i_7;
+	genvar _gv_i_6;
 	generate
-		for (_gv_i_7 = 0; _gv_i_7 < WIDTH; _gv_i_7 = _gv_i_7 + 1) begin : genblk7
-			localparam i = _gv_i_7;
+		for (_gv_i_6 = 0; _gv_i_6 < WIDTH; _gv_i_6 = _gv_i_6 + 1) begin : genblk6
+			localparam i = _gv_i_6;
 			wire b;
 			assign b = INPUT_GEN[i].b_d[0];
 			always @(*) begin : sv2v_autoblock_1
@@ -228,10 +208,10 @@ module bw_mult_m (
 			end
 		end
 	endgenerate
-	genvar _gv_i_8;
+	genvar _gv_i_7;
 	generate
-		for (_gv_i_8 = 0; _gv_i_8 < WIDTH; _gv_i_8 = _gv_i_8 + 1) begin : genblk8
-			localparam i = _gv_i_8;
+		for (_gv_i_7 = 0; _gv_i_7 < WIDTH; _gv_i_7 = _gv_i_7 + 1) begin : genblk7
+			localparam i = _gv_i_7;
 			genvar _gv_j_1;
 			for (_gv_j_1 = 0; _gv_j_1 < (WIDTH - 1); _gv_j_1 = _gv_j_1 + 1) begin : genblk1
 				localparam j = _gv_j_1;
@@ -252,17 +232,17 @@ module bw_mult_m (
 			assign sums_d[i][WIDTH - 1] = ands_d[i][WIDTH - 1];
 		end
 	endgenerate
-	genvar _gv_i_9;
+	genvar _gv_i_8;
 	generate
-		for (_gv_i_9 = 0; _gv_i_9 < WIDTH; _gv_i_9 = _gv_i_9 + 1) begin : genblk9
-			localparam i = _gv_i_9;
+		for (_gv_i_8 = 0; _gv_i_8 < WIDTH; _gv_i_8 = _gv_i_8 + 1) begin : genblk8
+			localparam i = _gv_i_8;
 			assign OUTPUT_GEN[i].y_d[i] = sums_d[i][0];
 		end
 	endgenerate
-	genvar _gv_i_10;
+	genvar _gv_i_9;
 	generate
-		for (_gv_i_10 = 0; _gv_i_10 < (WIDTH - 1); _gv_i_10 = _gv_i_10 + 1) begin : genblk10
-			localparam i = _gv_i_10;
+		for (_gv_i_9 = 0; _gv_i_9 < (WIDTH - 1); _gv_i_9 = _gv_i_9 + 1) begin : genblk9
+			localparam i = _gv_i_9;
 			full_adder_m fa(
 				.a_i(sums_q[WIDTH - 1][i + 1]),
 				.b_i(carries_q[WIDTH - 1][i]),
