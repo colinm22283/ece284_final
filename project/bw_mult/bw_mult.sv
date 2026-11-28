@@ -1,3 +1,18 @@
+// Taken from one of our own projects at https://cmcgann.com/git/?p=pkarch.git;a=blob_plain;f=dsn/src/bw_mult/bw_mult.sv;h=8190e69201db6b7921fae4b74eb7e814abda0247;hb=refs/heads/master
+
+module full_adder_m(
+    input  logic a_i,
+    input  logic b_i,
+    input  logic c_i,
+
+    output logic y_o,
+    output logic c_o
+);
+
+    assign { c_o, y_o } = a_i + b_i + c_i;
+
+endmodule
+
 module bw_mult_m #(
     parameter integer WIDTH = 32,
     parameter logic [WIDTH - 1:0] STAGES = '0
