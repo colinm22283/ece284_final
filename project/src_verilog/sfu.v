@@ -10,7 +10,7 @@ module sfu #(parameter col     = 8,
   genvar i;
   
   generate
-      for (i=0; i<col; i=i+1) begin
+      for (i=0; i<col; i=i+1) begin : acc_gen
         always @(posedge clk) begin
           if (reset)
             acc_q[i] <= 0;

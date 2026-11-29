@@ -11,6 +11,7 @@ module fifo_mux_2_1(in0, in1, sel, out);
   wire sbar; 
   wire [bw-1:0] w1, w2, out;
 
+  generate
   genvar i;
 
   not G01 (sbar, sel);
@@ -20,5 +21,6 @@ module fifo_mux_2_1(in0, in1, sel, out);
      and G1  (w2[i], in1[i], sel);
      or  G2  (out[i], w1[i], w2[i]);
   end
+  endgenerate
 
  endmodule
