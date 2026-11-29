@@ -16,11 +16,13 @@ module mac_tile #(parameter bw = 4,
   reg [bw-1:0] a_q, b_q;
   reg [psum_bw-1:0] c_q;
 
-  mac #(.bw(bw), .psum_bw(psum_bw)) mac_instance (
+  bw_mac #(.bw(bw), .psum_bw(psum_bw)) mac_instance (
     .a(a_q), 
     .b(b_q),
     .c(c_q),
-    .out(mac_out)
+    .out(mac_out),
+    .clk(clk), 
+    .reset(reset)
   ); 
 
   assign out_e  = a_q;

@@ -15,6 +15,14 @@ module corelet #(parameter bw = 4,
   wire [row*bw-1:0] l0_out;
   wire [col-1:0] array_valid;
   wire [psum_bw*col-1:0] array_out;
+  reg  [col-1:0] valid_d1, valid_d2, valid_d3, valid_d4;   // match bw_mac's 4-stage multiplier
+
+  always @(posedge clk) begin
+    valid_d1 <= array_valid;
+    valid_d2 <= valid_d1;
+    valid_d3 <= valid_d2;
+    valid_d4 <= valid_d3;
+  end
   
   mac_array #(.bw(bw), .psum_bw(psum_bw), .col(col), .row(row)) MAC_ARRAY (
     .clk(clk),
@@ -39,7 +47,7 @@ module corelet #(parameter bw = 4,
   ofifo #(.col(col), .bw(psum_bw)) OFIFO (
     .clk(clk),
     .reset(reset), .rd(inst[6]),
-    .wr(array_valid),
+    .wr(valid_d4),
     .in(array_out),
     .out(ofifo_out),
     .o_valid(ofifo_valid),
