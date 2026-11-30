@@ -53,8 +53,8 @@ reg l0_rd;
 reg l0_wr;
 reg execute;
 reg load;
-reg [8*50:1] stringvar;
-reg [8*50:1] w_file_name;
+reg [8*53:1] stringvar;
+reg [8*53:1] w_file_name;
 wire ofifo_valid;
 wire [col*psum_bw-1:0] sfp_out;
 
@@ -110,7 +110,7 @@ initial begin
   $dumpfile("core_tb.vcd");
   $dumpvars(0,core_tb);
 
-  x_file = $fopen("../software/int_data/input_act.txt", "r");
+  x_file = $fopen("../../software/int_data/input_act.txt", "r");
   // Following three lines are to remove the first three comment lines of the file
 
   //////// Reset /////////
@@ -146,15 +146,15 @@ initial begin
   for (kij=0; kij<9; kij=kij+1) begin  // kij loop
 
     case(kij)
-     0: w_file_name = "../software/int_data/weight_itile0_otile0_kij0.txt";
-     1: w_file_name = "../software/int_data/weight_itile0_otile0_kij1.txt";
-     2: w_file_name = "../software/int_data/weight_itile0_otile0_kij2.txt";
-     3: w_file_name = "../software/int_data/weight_itile0_otile0_kij3.txt";
-     4: w_file_name = "../software/int_data/weight_itile0_otile0_kij4.txt";
-     5: w_file_name = "../software/int_data/weight_itile0_otile0_kij5.txt";
-     6: w_file_name = "../software/int_data/weight_itile0_otile0_kij6.txt";
-     7: w_file_name = "../software/int_data/weight_itile0_otile0_kij7.txt";
-     8: w_file_name = "../software/int_data/weight_itile0_otile0_kij8.txt";
+     0: w_file_name = "../../software/int_data/weight_itile0_otile0_kij0.txt";
+     1: w_file_name = "../../software/int_data/weight_itile0_otile0_kij1.txt";
+     2: w_file_name = "../../software/int_data/weight_itile0_otile0_kij2.txt";
+     3: w_file_name = "../../software/int_data/weight_itile0_otile0_kij3.txt";
+     4: w_file_name = "../../software/int_data/weight_itile0_otile0_kij4.txt";
+     5: w_file_name = "../../software/int_data/weight_itile0_otile0_kij5.txt";
+     6: w_file_name = "../../software/int_data/weight_itile0_otile0_kij6.txt";
+     7: w_file_name = "../../software/int_data/weight_itile0_otile0_kij7.txt";
+     8: w_file_name = "../../software/int_data/weight_itile0_otile0_kij8.txt";
     endcase
     
     $display("Using %s as the weight file", w_file_name);
@@ -323,8 +323,8 @@ initial begin
 
   ////////// Accumulation /////////
 
-  out_file = $fopen("../software/int_data/out.txt", "r");  
-  acc_file = $fopen("../software/int_data/acc_addresses.txt", "r");  
+  out_file = $fopen("../../software/int_data/out.txt", "r");  
+  acc_file = $fopen("../../software/int_data/acc_addresses.txt", "r");  
 
   error = 0;
 
