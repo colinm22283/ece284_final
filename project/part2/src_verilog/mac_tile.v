@@ -7,7 +7,8 @@ module mac_tile #(parameter bw = 4,
                   input [psum_bw-1:0] in_n,
                   output [1:0] inst_e,
                   output [bw-1:0] out_e,
-                  output [psum_bw-1:0] out_s
+                  output [psum_bw-1:0] out_s,
+                  input x_unsigned
                   );
 
   wire [psum_bw-1:0] mac_out;
@@ -20,7 +21,8 @@ module mac_tile #(parameter bw = 4,
     .a(a_q), 
     .b(b_q),
     .c(c_q),
-    .out(mac_out)
+    .out(mac_out),
+    .x_unsigned(x_unsigned)
   ); 
 
   assign out_e  = a_q;

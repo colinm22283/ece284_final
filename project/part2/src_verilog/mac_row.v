@@ -7,7 +7,8 @@ module mac_row #(parameter bw = 4,
                  input [bw-1:0] in_w,
                  input [psum_bw*col-1:0] in_n,
                  output [col-1:0] valid,
-                 output [psum_bw*col-1:0] out_s
+                 output [psum_bw*col-1:0] out_s,
+                 input x_unsigned
                  );
 
   wire [(col+1)*bw-1:0] temp;
@@ -27,7 +28,8 @@ module mac_row #(parameter bw = 4,
           .inst_w(inst_temp[2*i-1:2*(i-1)]),
           .inst_e(inst_temp[2*(i+1)-1:2*i]),
           .in_n(in_n[psum_bw*i-1:psum_bw*(i-1)]),
-          .out_s(out_s[psum_bw*i-1:psum_bw*(i-1)])
+          .out_s(out_s[psum_bw*i-1:psum_bw*(i-1)]),
+          .x_unsigned(x_unsigned)
         );
         
         assign valid[i-1] = inst_temp[2*(i+1)-1];

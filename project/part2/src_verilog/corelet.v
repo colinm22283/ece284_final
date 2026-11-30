@@ -4,12 +4,13 @@ module corelet #(parameter bw = 4,
                  parameter row = 8)(
                  
                  input clk, reset,
-                 input [33:0] inst,
+                 input [34:0] inst,
                  input [row*bw-1:0] xmem_q,
                  input [psum_bw*col-1:0] pmem_q,
                  output ofifo_valid,
                  output [psum_bw*col-1:0] ofifo_out,
-                 output [psum_bw*col-1:0] sfp_out
+                 output [psum_bw*col-1:0] sfp_out,
+                 input acc_shift
                  );
   
   wire [row*bw-1:0] l0_out;
@@ -23,7 +24,8 @@ module corelet #(parameter bw = 4,
     .in_w(l0_out),
     .in_n({psum_bw*col{1'b0}}),
     .valid(array_valid),
-    .out_s(array_out)
+    .out_s(array_out),
+    .x_unsigned(inst[34])
   );
   
   l0 #(.row(row), .bw(bw)) L0 (
@@ -51,6 +53,7 @@ module corelet #(parameter bw = 4,
     .clk(clk),
     .reset(reset),
     .acc(inst[33]),
+    .acc_shift(acc_shift),
     .in(pmem_q),
     .out(sfp_out)
   );

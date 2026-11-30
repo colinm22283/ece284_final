@@ -8,7 +8,8 @@ module mac_array #(parameter bw = 4,
                    input [row*bw-1:0] in_w,
                    input [psum_bw*col-1:0] in_n,
                    output [col-1:0] valid,
-                   output [psum_bw*col-1:0] out_s
+                   output [psum_bw*col-1:0] out_s,
+                   input x_unsigned
                    );
 
   reg    [2*row-1:0] inst_w_temp;
@@ -30,7 +31,8 @@ module mac_array #(parameter bw = 4,
           .inst_w(inst_w_temp[2*i-1:2*(i-1)]),
           .in_n(temp[psum_bw*col*i-1:psum_bw*col*(i-1)]),
           .valid(valid_temp[col*i-1:col*(i-1)]),
-          .out_s(temp[psum_bw*col*(i+1)-1:psum_bw*col*(i)])
+          .out_s(temp[psum_bw*col*(i+1)-1:psum_bw*col*(i)]),
+          .x_unsigned(x_unsigned)
         );
       end
   endgenerate

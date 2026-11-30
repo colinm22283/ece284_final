@@ -7,15 +7,16 @@ module core_tb;
 parameter bw = 4;
 parameter psum_bw = 16;
 parameter len_kij = 9;
-parameter len_onij = 36;
+parameter len_onij = 196;
 parameter col = 8;
 parameter row = 8;
-parameter len_nij = 64;
+parameter len_nij = 256;
+parameter burst_depth = 64;
 
 reg clk = 0;
 reg reset = 1;
 
-wire [33:0] inst_q; 
+wire [37:0] inst_q; 
 
 reg [1:0]  inst_w_q = 0; 
 reg [bw*row-1:0] D_xmem_q = 0;
@@ -27,10 +28,11 @@ reg WEN_xmem_q = 1;
 reg [10:0] A_xmem_q = 0;
 reg CEN_pmem = 1;
 reg WEN_pmem = 1;
-reg [10:0] A_pmem = 0;
+reg [12:0] A_pmem = 0;
 reg CEN_pmem_q = 1;
 reg WEN_pmem_q = 1;
-reg [10:0] A_pmem_q = 0;
+reg [12:0] A_pmem_q = 0;
+
 reg ofifo_rd_q = 0;
 reg ififo_wr_q = 0;
 reg ififo_rd_q = 0;
@@ -40,6 +42,10 @@ reg execute_q = 0;
 reg load_q = 0;
 reg acc_q = 0;
 reg acc = 0;
+reg x_unsigned_q = 0;
+reg x_unsigned = 0;
+reg acc_shift_q = 0;
+reg acc_shift = 0;
 
 reg [1:0]  inst_w; 
 reg [bw*row-1:0] D_xmem;
@@ -60,16 +66,20 @@ wire [col*psum_bw-1:0] sfp_out;
 
 integer x_file, x_scan_file ; // file_handler
 integer w_file, w_scan_file ; // file_handler
-integer acc_file, acc_scan_file ; // file_handler
+integer acc_low_file, acc_low_scan_file ; // file_handler
+integer acc_high_file, acc_high_scan_file ; // file_handler
 integer out_file, out_scan_file ; // file_handler
 integer captured_data; 
 integer t, i, j, k, kij;
 integer error;
 
+assign inst_q[37:36] = A_pmem_q[12:11];
+assign inst_q[35] = acc_shift_q;
+assign inst_q[34] = x_unsigned_q;
 assign inst_q[33] = acc_q;
 assign inst_q[32] = CEN_pmem_q;
 assign inst_q[31] = WEN_pmem_q;
-assign inst_q[30:20] = A_pmem_q;
+assign inst_q[30:20] = A_pmem_q[10:0];
 assign inst_q[19]   = CEN_xmem_q;
 assign inst_q[18]   = WEN_xmem_q;
 assign inst_q[17:7] = A_xmem_q;
@@ -90,27 +100,63 @@ core  #(.bw(bw), .col(col), .row(row)) core_instance (
         .sfp_out(sfp_out), 
 	.reset(reset)); 
 
+task LOAD_EXECUTE_AND_READ_Y(input integer activation_offset);
+  integer b, burst_len;
+begin
+  for (b = 0; b < len_nij; b = b + burst_depth) begin
+    burst_len = (len_nij - b < burst_depth) ? (len_nij - b) : burst_depth;
 
-initial begin 
+    A_xmem = activation_offset + b;
+    for (t=0; t<burst_len; t=t+1) begin
+      #0.5 clk = 1'b0;
+      if (t > 0) l0_wr = 1;
+      WEN_xmem = 1;
+      CEN_xmem = 0;
+      if (t > 0) A_xmem = A_xmem + 1;
+      #0.5 clk = 1'b1;
+    end
 
-  inst_w   = 0; 
-  D_xmem   = 0;
-  CEN_xmem = 1;
-  WEN_xmem = 1;
-  A_xmem   = 0;
-  ofifo_rd = 0;
-  ififo_wr = 0;
-  ififo_rd = 0;
-  l0_rd    = 0;
-  l0_wr    = 0;
-  execute  = 0;
-  load     = 0;
-  acc      = 0;
+    #0.5 clk = 1'b0; l0_wr = 1; WEN_xmem = 1; CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1;
+    #0.5 clk = 1'b0; l0_wr = 0;
+    #0.5 clk = 1'b1;
 
-  $dumpfile("core_tb.vcd");
-  $dumpvars(0,core_tb);
+    for (t=0; t<burst_len; t=t+1) begin
+      #0.5 clk = 1'b0; l0_rd = 1; execute = 1;
+      #0.5 clk = 1'b1;
+    end
 
-  x_file = $fopen("../../software/int_data/input_act.txt", "r");
+    for (t=0; t<2*(row+col); t=t+1) begin
+      #0.5 clk = 1'b0; l0_rd = 0; execute = 0;
+      #0.5 clk = 1'b1;
+    end
+
+    #0.5 clk = 1'b0;
+    #0.5 clk = 1'b1;
+
+    #0.5 clk = 1'b0; ofifo_rd = 1;
+    #0.5 clk = 1'b1;
+
+    for (t=0; t<burst_len; t=t+1) begin
+      #0.5 clk = 1'b0;
+      WEN_pmem = 0;
+      CEN_pmem = 0;
+      if (t > 0) A_pmem = A_pmem + 1;
+      #0.5 clk = 1'b1;
+    end
+
+    #0.5 clk = 1'b0; ofifo_rd = 0; WEN_pmem = 1; CEN_pmem = 1; A_pmem = A_pmem + 1;
+    #0.5 clk = 1'b1;
+  end
+end endtask
+
+task CALCULATE_Y(
+    input integer x_file_low,
+    input integer x_file_high
+);
+    integer prev_low;
+    integer prev_high;
+begin
   // Following three lines are to remove the first three comment lines of the file
 
   //////// Reset /////////
@@ -130,18 +176,41 @@ initial begin
   /////////////////////////
 
   /////// Activation data writing to memory ///////
+  A_xmem = 11'b00000000000;
+
   for (t=0; t<len_nij; t=t+1) begin  
-    #0.5 clk = 1'b0;  x_scan_file = $fscanf(x_file,"%32b", D_xmem); WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1;
+    #0.5 clk = 1'b0;
+    x_scan_file = $fscanf(x_file_low,"%32b", D_xmem);
+    WEN_xmem = 0;
+    CEN_xmem = 0;
+    if (t>0) A_xmem = A_xmem + 1;
     #0.5 clk = 1'b1;   
   end
 
   #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
   #0.5 clk = 1'b1; 
 
-  $fclose(x_file);
+  $fclose(x_file_low);
+
+  A_xmem = 11'b01000000000;
+
+  for (t=0; t<len_nij; t=t+1) begin  
+    #0.5 clk = 1'b0;
+    x_scan_file = $fscanf(x_file_high,"%32b", D_xmem);
+    WEN_xmem = 0;
+    CEN_xmem = 0;
+    if (t>0) A_xmem = A_xmem + 1;
+    #0.5 clk = 1'b1;   
+  end
+
+  #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+  #0.5 clk = 1'b1; 
+
+  $fclose(x_file_high);
   /////////////////////////////////////////////////
 
-  A_pmem = 11'b10000000000;
+  prev_low = 13'b0000000000000;
+  prev_high = 13'b1000000000000;
 
   for (kij=0; kij<9; kij=kij+1) begin  // kij loop
 
@@ -160,10 +229,6 @@ initial begin
     $display("Using %s as the weight file", w_file_name);
 
     w_file = $fopen(w_file_name, "r");
-    // Following three lines are to remove the first three comment lines of the file
-    // w_scan_file = $fscanf(w_file,"%s", captured_data);
-    // w_scan_file = $fscanf(w_file,"%s", captured_data);
-    // w_scan_file = $fscanf(w_file,"%s", captured_data);
 
     #0.5 clk = 1'b0;   reset = 1;
     #0.5 clk = 1'b1; 
@@ -240,91 +305,51 @@ initial begin
     
     /////////////////////////////////////
 
-
-
-    /////// Activation data writing to L0 ///////
-    // A_xmem = 11'b10000000000;
-
-    // for (t=0; t<64; t=t+1) begin  
-      // #0.5 clk = 1'b0;
-      // x_scan_file = $fscanf(x_file,"%32b", D_xmem);
-      // WEN_xmem = 0;
-      // CEN_xmem = 0;
-      // if (t > 0) A_xmem = A_xmem + 1; 
-
-      // #0.5 clk = 1'b1;  
-    // end
-
-    // #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
-    // #0.5 clk = 1'b1; 
-
-    A_xmem = 11'b00000000000;
-
-    for (t=0; t<len_nij; t=t+1) begin  
-      #0.5 clk = 1'b0;
-
-      if (t > 0) l0_wr    = 1;
-      WEN_xmem = 1;
-      CEN_xmem = 0;
-
-      if (t > 0) A_xmem = A_xmem + 1; 
-      
-      #0.5 clk = 1'b1;  
-    end
-
-    #0.5 clk = 1'b0; l0_wr = 1;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
-    #0.5 clk = 1'b1; 
-
-    #0.5 clk = 1'b0; l0_wr = 0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
-    #0.5 clk = 1'b1; 
-    /////////////////////////////////////
-
-
-
-    /////// Execution ///////
-    
-    for (t=0; t<len_nij + row + col; t=t+1) begin  
-      #0.5 clk = 1'b0;
-
-      l0_rd   = 1;
-      execute = 1;
-
-      #0.5 clk = 1'b1;  
-    end
-
-    l0_rd   = 0;
-    execute = 0;
-    /////////////////////////////////////
-
-
-
-    //////// OFIFO READ ////////
-    // Ideally, OFIFO should be read while execution, but we have enough ofifo
-    // depth so we can fetch out after execution.
-    #0.5 clk = 1'b0; ofifo_rd = 1;
-    #0.5 clk = 1'b1; 
-
-    for (t=0; t<len_nij; t=t+1) begin  
-      #0.5 clk = 1'b0;
-      WEN_pmem = 0;
-      CEN_pmem = 0;
-      if (t > 0) A_pmem = A_pmem + 1; 
-
-      #0.5 clk = 1'b1;  
-    end
-
-    #0.5 clk = 1'b0; ofifo_rd = 0; WEN_pmem = 1;  CEN_pmem = 1; A_pmem = A_pmem + 1;
-    #0.5 clk = 1'b1; 
-    /////////////////////////////////////
-
+    A_pmem = prev_low;
+    LOAD_EXECUTE_AND_READ_Y(11'b00000000000);
+    prev_low = A_pmem;
+    A_pmem = prev_high;
+    LOAD_EXECUTE_AND_READ_Y(11'b01000000000);
+    prev_high = A_pmem;
 
   end  // end of kij loop
 
+end endtask
+
+
+initial begin 
+
+  inst_w   = 0; 
+  D_xmem   = 0;
+  CEN_xmem = 1;
+  WEN_xmem = 1;
+  A_xmem   = 0;
+  ofifo_rd = 0;
+  ififo_wr = 0;
+  ififo_rd = 0;
+  l0_rd    = 0;
+  l0_wr    = 0;
+  execute  = 0;
+  load     = 0;
+  acc      = 0;
+  x_unsigned = 0;
+  acc_shift = 0;
+
+  $dumpfile("core_tb.vcd");
+  $dumpvars(0,core_tb);
+
+  x_unsigned = 1;
+
+  CALCULATE_Y(
+        $fopen("../../software/diff_data/X0_low.txt", "r"),
+        $fopen("../../software/diff_data/X0_high.txt", "r")
+  );
 
   ////////// Accumulation /////////
 
-  out_file = $fopen("../../software/int_data/out.txt", "r");  
-  acc_file = $fopen("../../software/int_data/acc_addresses.txt", "r");  
+  out_file = $fopen("../../software/diff_data/Y0.txt", "r");  
+  acc_low_file = $fopen("../../software/diff_data/acc_addresses.txt", "r");  
+  acc_high_file = $fopen("../../software/diff_data/acc_addresses.txt", "r");  
 
   error = 0;
 
@@ -347,6 +372,7 @@ initial begin
        end
     end
    
+    acc_shift = 0;
  
     #0.5 clk = 1'b0; reset = 1;
     #0.5 clk = 1'b1;  
@@ -356,8 +382,38 @@ initial begin
     for (j=0; j<len_kij+1; j=j+1) begin 
 
       #0.5 clk = 1'b0;   
-        if (j<len_kij) begin CEN_pmem = 0; WEN_pmem = 1; acc_scan_file = $fscanf(acc_file,"%11b", A_pmem); end
-                       else  begin CEN_pmem = 1; WEN_pmem = 1; end
+        if (j<len_kij) begin
+            CEN_pmem = 0;
+            WEN_pmem = 1;
+            acc_low_scan_file = $fscanf(acc_low_file,"%13b", A_pmem);
+        end
+        else begin
+            CEN_pmem = 1;
+            WEN_pmem = 1;
+        end
+
+        if (j>0)  acc = 1;  
+      #0.5 clk = 1'b1;   
+    end
+
+    #0.5 clk = 1'b0; acc = 0;
+    #0.5 clk = 1'b1; 
+
+    acc_shift = 1;
+
+    for (j=0; j<len_kij+1; j=j+1) begin 
+
+      #0.5 clk = 1'b0;   
+        if (j<len_kij) begin
+            CEN_pmem = 0;
+            WEN_pmem = 1;
+            acc_high_scan_file = $fscanf(acc_high_file,"%13b", A_pmem);
+            A_pmem = A_pmem + 13'b1000000000000;
+        end
+        else begin
+            CEN_pmem = 1;
+            WEN_pmem = 1;
+        end
 
         if (j>0)  acc = 1;  
       #0.5 clk = 1'b1;   
@@ -374,7 +430,8 @@ initial begin
 
   end
 
-  $fclose(acc_file);
+  $fclose(acc_low_file);
+  $fclose(acc_high_file);
   //////////////////////////////////
 
   for (t=0; t<10; t=t+1) begin  
@@ -403,6 +460,8 @@ always @ (posedge clk) begin
    l0_wr_q    <= l0_wr ;
    execute_q  <= execute;
    load_q     <= load;
+   x_unsigned_q <= x_unsigned;
+   acc_shift_q <= acc_shift;
 end
 
 
