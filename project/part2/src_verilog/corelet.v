@@ -10,7 +10,8 @@ module corelet #(parameter bw = 4,
                  output ofifo_valid,
                  output [psum_bw*col-1:0] ofifo_out,
                  output [psum_bw*col-1:0] sfp_out,
-                 input acc_shift
+                 input acc_shift,
+                 input relu_disable
                  );
   
   wire [row*bw-1:0] l0_out;
@@ -55,7 +56,8 @@ module corelet #(parameter bw = 4,
     .acc(inst[33]),
     .acc_shift(acc_shift),
     .in(pmem_q),
-    .out(sfp_out)
+    .out(sfp_out),
+    .relu_disable(relu_disable)
   );
   
 endmodule

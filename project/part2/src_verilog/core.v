@@ -4,10 +4,12 @@ module core #(parameter bw = 4,
               parameter col = 8)(
               
               input clk, reset,
-              input [37:0] inst,
+              input [38:0] inst,
               input [row*bw-1:0] D_xmem,
               output ofifo_valid,
-              output [psum_bw*col-1:0] sfp_out
+              output [psum_bw*col-1:0] sfp_out,
+              input user_pmem,
+              input [psum_bw*col-1:0] D_pmem
               );
   
   wire [row*bw-1:0] xmem_q;
@@ -23,7 +25,8 @@ module core #(parameter bw = 4,
     .ofifo_valid(ofifo_valid),
     .ofifo_out(ofifo_out),
     .sfp_out(sfp_out),
-    .acc_shift(inst[35])
+    .acc_shift(inst[35]),
+    .relu_disable(inst[38])
   );
   
   sram #(.bw(row*bw), .wrd(2048), .addr_bw(11)) XMEM (
@@ -39,7 +42,7 @@ module core #(parameter bw = 4,
     .CLK(clk),
     .WEN(inst[31]),
     .CEN(inst[32]),
-    .D(ofifo_out),
+    .D(user_pmem ? D_pmem : ofifo_out),
     .A({ inst[37:36], inst[30:20] }),
     .Q(pmem_q)
   );

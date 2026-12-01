@@ -16,7 +16,7 @@ parameter burst_depth = 64;
 reg clk = 0;
 reg reset = 1;
 
-wire [37:0] inst_q; 
+wire [38:0] inst_q; 
 
 reg [1:0]  inst_w_q = 0; 
 reg [bw*row-1:0] D_xmem_q = 0;
@@ -32,6 +32,10 @@ reg [12:0] A_pmem = 0;
 reg CEN_pmem_q = 1;
 reg WEN_pmem_q = 1;
 reg [12:0] A_pmem_q = 0;
+reg [psum_bw*col-1:0] D_pmem = 0;
+reg [psum_bw*row-1:0] D_pmem_q = 0;
+reg user_pmem = 0;
+reg user_pmem_q = 0;
 
 reg ofifo_rd_q = 0;
 reg ififo_wr_q = 0;
@@ -46,6 +50,8 @@ reg x_unsigned_q = 0;
 reg x_unsigned = 0;
 reg acc_shift_q = 0;
 reg acc_shift = 0;
+reg relu_disable_q = 0;
+reg relu_disable = 0;
 
 reg [1:0]  inst_w; 
 reg [bw*row-1:0] D_xmem;
@@ -66,6 +72,7 @@ wire [col*psum_bw-1:0] sfp_out;
 
 integer x_file, x_scan_file ; // file_handler
 integer w_file, w_scan_file ; // file_handler
+integer acc_file, acc_scan_file ; // file_handler
 integer acc_low_file, acc_low_scan_file ; // file_handler
 integer acc_high_file, acc_high_scan_file ; // file_handler
 integer out_file, out_scan_file ; // file_handler
@@ -73,6 +80,7 @@ integer captured_data;
 integer t, i, j, k, kij;
 integer error;
 
+assign inst_q[38] = relu_disable_q;
 assign inst_q[37:36] = A_pmem_q[12:11];
 assign inst_q[35] = acc_shift_q;
 assign inst_q[34] = x_unsigned_q;
@@ -98,6 +106,8 @@ core  #(.bw(bw), .col(col), .row(row)) core_instance (
 	.ofifo_valid(ofifo_valid),
         .D_xmem(D_xmem_q), 
         .sfp_out(sfp_out), 
+        .D_pmem(D_pmem_q),
+        .user_pmem(user_pmem_q),
 	.reset(reset)); 
 
 task LOAD_EXECUTE_AND_READ_Y(input integer activation_offset);
@@ -314,40 +324,9 @@ begin
 
   end  // end of kij loop
 
-end endtask
-
-
-initial begin 
-
-  inst_w   = 0; 
-  D_xmem   = 0;
-  CEN_xmem = 1;
-  WEN_xmem = 1;
-  A_xmem   = 0;
-  ofifo_rd = 0;
-  ififo_wr = 0;
-  ififo_rd = 0;
-  l0_rd    = 0;
-  l0_wr    = 0;
-  execute  = 0;
-  load     = 0;
-  acc      = 0;
-  x_unsigned = 0;
-  acc_shift = 0;
-
-  $dumpfile("core_tb.vcd");
-  $dumpvars(0,core_tb);
-
-  x_unsigned = 1;
-
-  CALCULATE_Y(
-        $fopen("../../software/diff_data/X0_low.txt", "r"),
-        $fopen("../../software/diff_data/X0_high.txt", "r")
-  );
-
   ////////// Accumulation /////////
 
-  out_file = $fopen("../../software/diff_data/Y0.txt", "r");  
+  out_file = $fopen("../../software/diff_data/Y0_norelu.txt", "r");  
   acc_low_file = $fopen("../../software/diff_data/acc_addresses.txt", "r");  
   acc_high_file = $fopen("../../software/diff_data/acc_addresses.txt", "r");  
 
@@ -370,6 +349,20 @@ initial begin
          $display("answer: %128b", answer);
          error = 1;
        end
+
+        #0.5 clk = 1'b0;
+        A_pmem   = i - 1;
+        CEN_pmem = 0;
+        WEN_pmem = 0;
+        D_pmem   = sfp_out;
+        user_pmem = 1;
+        #0.5 clk = 1'b1;  
+
+        #0.5 clk = 1'b0;
+        CEN_pmem = 1;
+        WEN_pmem = 1;
+        user_pmem = 0;
+        #0.5 clk = 1'b1;  
     end
    
     acc_shift = 0;
@@ -423,7 +416,6 @@ initial begin
     #0.5 clk = 1'b1; 
   end
 
-
   if (error == 0) begin
   	$display("############ No error detected ##############"); 
   	$display("########### Project Completed !! ############"); 
@@ -433,6 +425,263 @@ initial begin
   $fclose(acc_low_file);
   $fclose(acc_high_file);
   //////////////////////////////////
+
+end endtask
+
+task CALCULATE_DIFF(
+    input integer x_file,
+    input integer out_file
+);
+begin
+  //////// Reset /////////
+  #0.5 clk = 1'b0;   reset = 1;
+  #0.5 clk = 1'b1; 
+
+  for (i=0; i<10 ; i=i+1) begin
+    #0.5 clk = 1'b0;
+    #0.5 clk = 1'b1;  
+  end
+
+  #0.5 clk = 1'b0;   reset = 0;
+  #0.5 clk = 1'b1; 
+
+  #0.5 clk = 1'b0;   
+  #0.5 clk = 1'b1;   
+  /////////////////////////
+
+  /////// Activation data writing to memory ///////
+  A_xmem = 11'b00000000000;
+
+  for (t=0; t<len_nij; t=t+1) begin  
+    #0.5 clk = 1'b0;
+    x_scan_file = $fscanf(x_file,"%32b", D_xmem);
+    WEN_xmem = 0;
+    CEN_xmem = 0;
+    if (t>0) A_xmem = A_xmem + 1;
+    #0.5 clk = 1'b1;   
+  end
+
+  #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+  #0.5 clk = 1'b1; 
+
+  $fclose(x_file);
+  /////////////////////////////////////////////////
+
+  A_pmem = 13'b1000000000000;
+
+  for (kij=0; kij<9; kij=kij+1) begin  // kij loop
+
+    case(kij)
+     0: w_file_name = "../../software/int_data/weight_itile0_otile0_kij0.txt";
+     1: w_file_name = "../../software/int_data/weight_itile0_otile0_kij1.txt";
+     2: w_file_name = "../../software/int_data/weight_itile0_otile0_kij2.txt";
+     3: w_file_name = "../../software/int_data/weight_itile0_otile0_kij3.txt";
+     4: w_file_name = "../../software/int_data/weight_itile0_otile0_kij4.txt";
+     5: w_file_name = "../../software/int_data/weight_itile0_otile0_kij5.txt";
+     6: w_file_name = "../../software/int_data/weight_itile0_otile0_kij6.txt";
+     7: w_file_name = "../../software/int_data/weight_itile0_otile0_kij7.txt";
+     8: w_file_name = "../../software/int_data/weight_itile0_otile0_kij8.txt";
+    endcase
+    
+    $display("Using %s as the weight file", w_file_name);
+
+    w_file = $fopen(w_file_name, "r");
+
+    #0.5 clk = 1'b0;   reset = 1;
+    #0.5 clk = 1'b1; 
+
+    for (i=0; i<10 ; i=i+1) begin
+      #0.5 clk = 1'b0;
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0;   reset = 0;
+    #0.5 clk = 1'b1; 
+
+    #0.5 clk = 1'b0;   
+    #0.5 clk = 1'b1;   
+
+    /////// Kernel data writing to memory ///////
+
+    A_xmem = 11'b10000000000;
+
+    for (t=0; t<col; t=t+1) begin  
+      #0.5 clk = 1'b0;
+      w_scan_file = $fscanf(w_file,"%32b", D_xmem);
+      WEN_xmem = 0;
+      CEN_xmem = 0;
+      if (t > 0) A_xmem = A_xmem + 1; 
+
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+    /////////////////////////////////////
+    
+    A_xmem = 11'b10000000000;
+
+    /////// Kernel data writing to L0 ///////
+    for (t=0; t<col; t=t+1) begin  
+      #0.5 clk = 1'b0;
+
+      if (t > 0) l0_wr    = 1;
+      WEN_xmem = 1;
+      CEN_xmem = 0;
+
+      if (t > 0) A_xmem = A_xmem + 1; 
+      
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0; l0_wr = 1;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+
+    #0.5 clk = 1'b0; l0_wr = 0;  WEN_xmem = 1;  CEN_xmem = 1; A_xmem = 0;
+    #0.5 clk = 1'b1; 
+    /////////////////////////////////////
+
+    /////// Kernel loading to PEs ///////
+    for (t=0; t<col; t=t+1) begin  
+      #0.5 clk = 1'b0;
+
+      l0_rd = 1;
+      load  = 1;
+
+      #0.5 clk = 1'b1;  
+    end
+
+    #0.5 clk = 1'b0; load = 0; l0_rd = 1;
+    #0.5 clk = 1'b1; 
+
+    for (t=0; t<2*col; t=t+1) begin  
+        #0.5 clk = 1'b0; load = 0; l0_rd = 0;
+        #0.5 clk = 1'b1; 
+    end
+    /////////////////////////////////////
+    
+    /////////////////////////////////////
+
+    LOAD_EXECUTE_AND_READ_Y(11'b00000000000);
+
+  end  // end of kij loop
+
+  ////////// Accumulation /////////
+
+  acc_file = $fopen("../../software/diff_data/acc_addresses.txt", "r");  
+
+  error = 0;
+
+  $display("############ Verification Start during accumulation #############"); 
+
+  for (i=0; i<len_onij+1; i=i+1) begin 
+
+    #0.5 clk = 1'b0; 
+    #0.5 clk = 1'b1; 
+
+    if (i>0) begin
+     out_scan_file = $fscanf(out_file,"%128b", answer); // reading from out file to answer
+       if (sfp_out == answer)
+         $display("%2d-th output featuremap Data matched! :D", i); 
+       else begin
+         $display("%2d-th output featuremap Data ERROR!!", i); 
+         $display("sfpout: %128b", sfp_out);
+         $display("answer: %128b", answer);
+         error = 1;
+       end
+    end
+   
+    acc_shift = 0;
+ 
+    #0.5 clk = 1'b0; reset = 1;
+    #0.5 clk = 1'b1;  
+    #0.5 clk = 1'b0; reset = 0; 
+    #0.5 clk = 1'b1;  
+
+    for (j=0; j<len_kij+1; j=j+1) begin 
+
+      #0.5 clk = 1'b0;   
+        if (j<len_kij) begin
+            CEN_pmem = 0;
+            WEN_pmem = 1;
+            acc_scan_file = $fscanf(acc_file,"%13b", A_pmem);
+            A_pmem = A_pmem + 13'b1000000000000;
+        end
+        else begin
+            CEN_pmem = 0;
+            WEN_pmem = 1;
+            A_pmem = i;
+        end
+
+        if (j>0)  acc = 1;  
+      #0.5 clk = 1'b1;   
+    end
+
+    #0.5 clk = 1'b0; CEN_pmem = 1;
+    #0.5 clk = 1'b1; 
+
+    #0.5 clk = 1'b0; acc = 0;
+    #0.5 clk = 1'b1; 
+  end
+
+  if (error == 0) begin
+  	$display("############ No error detected ##############"); 
+  	$display("########### Project Completed !! ############"); 
+
+  end
+
+  $fclose(acc_file);
+
+end
+endtask
+
+initial begin 
+
+  inst_w   = 0; 
+  D_xmem   = 0;
+  CEN_xmem = 1;
+  WEN_xmem = 1;
+  A_xmem   = 0;
+  ofifo_rd = 0;
+  ififo_wr = 0;
+  ififo_rd = 0;
+  l0_rd    = 0;
+  l0_wr    = 0;
+  execute  = 0;
+  load     = 0;
+  acc      = 0;
+  x_unsigned = 0;
+  acc_shift = 0;
+  relu_disable = 0;
+
+  $dumpfile("core_tb.vcd");
+  $dumpvars(0,core_tb);
+
+  relu_disable = 1;
+  x_unsigned = 1;
+
+  CALCULATE_Y(
+        $fopen("../../software/diff_data/X0_low.txt", "r"),
+        $fopen("../../software/diff_data/X0_high.txt", "r")
+  );
+
+  relu_disable = 0;
+  x_unsigned = 0;
+
+  CALCULATE_DIFF(
+    $fopen("../../software/diff_data/dX1_low.txt", "r"),
+    $fopen("../../software/diff_data/Y1.txt", "r")
+  );
+
+  CALCULATE_DIFF(
+    $fopen("../../software/diff_data/dX2_low.txt", "r"),
+    $fopen("../../software/diff_data/Y2.txt", "r")
+  );
+
+  CALCULATE_DIFF(
+    $fopen("../../software/diff_data/dX3_low.txt", "r"),
+    $fopen("../../software/diff_data/Y3.txt", "r")
+  );
 
   for (t=0; t<10; t=t+1) begin  
     #0.5 clk = 1'b0;  
@@ -451,6 +700,8 @@ always @ (posedge clk) begin
    A_pmem_q   <= A_pmem;
    CEN_pmem_q <= CEN_pmem;
    WEN_pmem_q <= WEN_pmem;
+   D_pmem_q   <= D_pmem;
+   user_pmem_q <= user_pmem;
    A_xmem_q   <= A_xmem;
    ofifo_rd_q <= ofifo_rd;
    acc_q      <= acc;
@@ -462,6 +713,7 @@ always @ (posedge clk) begin
    load_q     <= load;
    x_unsigned_q <= x_unsigned;
    acc_shift_q <= acc_shift;
+   relu_disable_q <= relu_disable;
 end
 
 

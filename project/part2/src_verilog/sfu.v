@@ -3,7 +3,8 @@ module sfu #(parameter col     = 8,
              
              input clk, reset, acc, acc_shift,
              input  [psum_bw*col-1:0] in,
-             output [psum_bw*col-1:0] out
+             output [psum_bw*col-1:0] out,
+             input relu_disable
              );
 
   reg signed [psum_bw-1:0] acc_q [0:col-1];
@@ -25,7 +26,9 @@ module sfu #(parameter col     = 8,
             end
         end
         
-        assign out[psum_bw*(i+1)-1:psum_bw*i] = acc_q[i][psum_bw-1] ? 0 : acc_q[i];
+        assign out[psum_bw*(i+1)-1:psum_bw*i] = relu_disable ?
+            (acc_q[i]) :
+            (acc_q[i][psum_bw-1] ? 0 : acc_q[i]);
       end
   endgenerate
 endmodule
