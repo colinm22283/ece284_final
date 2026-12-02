@@ -18,7 +18,7 @@ module mac_row #(parameter bw = 4,
   assign temp[bw-1:0]   = in_w;
   assign inst_temp[1:0] = inst_w;
 
-  localparam DELAY_LEN = 5;
+  localparam DELAY_LEN = 4;
 
   wire [col-1:0] valids_temp;
   reg [col-1:0] valids [DELAY_LEN - 1:0];
