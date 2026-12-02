@@ -18,7 +18,7 @@ module mac_row #(parameter bw = 4,
   assign temp[bw-1:0]   = in_w;
   assign inst_temp[1:0] = inst_w;
 
-  localparam DELAY_LEN = 4;
+  localparam DELAY_LEN = 5;
 
   wire [col-1:0] valids_temp;
   reg [col-1:0] valids [DELAY_LEN - 1:0];
@@ -44,7 +44,7 @@ module mac_row #(parameter bw = 4,
   generate
       always @(posedge clk) valids[0] <= valids_temp;
 
-      for (i = 0; i < DELAY_LEN - 1; i++) begin
+      for (i = 0; i < DELAY_LEN - 1; i = i + 1) begin : I_HATE_QUARTUS
           always @(posedge clk) valids[i + 1] <= valids[i];
       end
 

@@ -1,0 +1,974 @@
+ -- Copyright (C) 2019  Intel Corporation. All rights reserved.
+ -- Your use of Intel Corporation's design tools, logic functions 
+ -- and other software and tools, and any partner logic 
+ -- functions, and any output files from any of the foregoing 
+ -- (including device programming or simulation files), and any 
+ -- associated documentation or information are expressly subject 
+ -- to the terms and conditions of the Intel Program License 
+ -- Subscription Agreement, the Intel Quartus Prime License Agreement,
+ -- the Intel FPGA IP License Agreement, or other applicable license
+ -- agreement, including, without limitation, that your use is for
+ -- the sole purpose of programming logic devices manufactured by
+ -- Intel and sold by Intel or its authorized distributors.  Please
+ -- refer to the applicable agreement for further details, at
+ -- https://fpgasoftware.intel.com/eula.
+ -- 
+ -- This is a Quartus Prime output file. It is for reporting purposes only, and is
+ -- not intended for use as a Quartus Prime input file. This file cannot be used
+ -- to make Quartus Prime pin assignments - for instructions on how to make pin
+ -- assignments, please see Quartus Prime help.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- NC            : No Connect. This pin has no internal connection to the device.
+ -- DNU           : Do Not Use. This pin MUST NOT be connected.
+ -- VCCPGM        : Dedicated power pin for configuration, which MUST be connected to 1.8V, 2.5V or 3.0V depending on the requirements of the configuration device.
+ -- VCCINT        : Dedicated power pin, which MUST be connected to VCC  (1.2V).
+ -- VCCIO         : Dedicated power pin, which MUST be connected to VCC
+ --                 of its bank.
+ --                  Bank 3:       2.5V
+ --                  Bank 4:       2.5V
+ --                  Bank 5:       2.5V
+ --                  Bank 6:       2.5V
+ --                  Bank 7:       2.5V
+ --                  Bank 8:  2.5V
+ --                  Bank 9:  2.5V
+ -- RREF          : External reference resistor for the quad, MUST be connected to
+ --                 GND via a 2k Ohm resistor.
+ -- GND           : Dedicated ground pin. Dedicated GND pins MUST be connected to GND.
+ --                  It can also be used to report unused dedicated pins. The connection
+ --                  on the board for unused dedicated pins depends on whether this will
+ --                  be used in a future design. One example is device migration. When
+ --                  using device migration, refer to the device pin-tables. If it is a
+ --                  GND pin in the pin table or if it will not be used in a future design
+ --                  for another purpose the it MUST be connected to GND. If it is an unused
+ --                  dedicated pin, then it can be connected to a valid signal on the board
+ --                  (low, high, or toggling) if that signal is required for a different
+ --                  revision of the design.
+ -- GND+          : Unused input pin. It can also be used to report unused dual-purpose pins.
+ --                  This pin should be connected to GND. It may also be connected  to a
+ --                  valid signal  on the board  (low, high, or toggling)  if that signal
+ --                  is required for a different revision of the design.
+ -- GND*          : Unused  I/O  pin.   For transceiver I/O banks, connect each pin marked GND*
+ --                  either individually through a 10k Ohm resistor to GND or tie all pins
+ --                  together and connect through a single 10k Ohm resistor to GND.
+ -- RESERVED      : Unused I/O pin, which MUST be left unconnected.
+ -- RESERVED_INPUT    : Pin is tri-stated and should be connected to the board.
+ -- RESERVED_INPUT_WITH_WEAK_PULLUP    : Pin is tri-stated with internal weak pull-up resistor.
+ -- RESERVED_INPUT_WITH_BUS_HOLD       : Pin is tri-stated with bus-hold circuitry.
+ -- RESERVED_OUTPUT_DRIVEN_HIGH        : Pin is output driven high.
+ -- GXB_GND*      : Unused GXB Receiver or dedicated reference clock pin. This pin
+ --                 must be connected to GXB_GND through a 10k Ohm resistor.
+ -- GXB_NC        : Unused GXB Transmitter or dedicated clock output pin. This pin
+ --                 must not be connected.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- Pin directions (input, output or bidir) are based on device operating in user mode.
+ ---------------------------------------------------------------------------------
+
+Quartus Prime Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+CHIP  "bw_mult"  ASSIGNED TO AN: EP4CGX150DF31I7AD
+
+Pin Name/Usage               : Location  : Dir.   : I/O Standard      : Voltage : I/O Bank  : User Assignment
+-------------------------------------------------------------------------------------------------------------
+NC                           : A2        :        :                   :         :           :                
+~ALTERA_DATA0~ / RESERVED_INPUT_WITH_WEAK_PULLUP : A3        : input  : 2.5 V             :         : 9         : N              
+inst[22]                     : A4        : input  : 2.5 V             :         : 8         : N              
+xmem_q[0]                    : A5        : input  : 2.5 V             :         : 8         : N              
+sfp_out[99]                  : A6        : output : 2.5 V             :         : 8         : N              
+sfp_out[34]                  : A7        : output : 2.5 V             :         : 8         : N              
+ofifo_out[29]                : A8        : output : 2.5 V             :         : 8         : N              
+pmem_q[45]                   : A9        : input  : 2.5 V             :         : 8         : N              
+xmem_q[28]                   : A10       : input  : 2.5 V             :         : 8         : N              
+xmem_q[29]                   : A11       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[112]               : A12       : output : 2.5 V             :         : 8         : N              
+ofifo_out[126]               : A13       : output : 2.5 V             :         : 8         : N              
+pmem_q[46]                   : A14       : input  : 2.5 V             :         : 8         : N              
+GND+                         : A15       :        :                   :         : 7         :                
+sfp_out[42]                  : A16       : output : 2.5 V             :         : 7         : N              
+pmem_q[41]                   : A17       : input  : 2.5 V             :         : 7         : N              
+pmem_q[40]                   : A18       : input  : 2.5 V             :         : 7         : N              
+sfp_out[123]                 : A19       : output : 2.5 V             :         : 7         : N              
+sfp_out[48]                  : A20       : output : 2.5 V             :         : 7         : N              
+pmem_q[33]                   : A21       : input  : 2.5 V             :         : 7         : N              
+sfp_out[47]                  : A22       : output : 2.5 V             :         : 7         : N              
+pmem_q[55]                   : A23       : input  : 2.5 V             :         : 7         : N              
+sfp_out[35]                  : A24       : output : 2.5 V             :         : 7         : N              
+sfp_out[53]                  : A25       : output : 2.5 V             :         : 7         : N              
+sfp_out[54]                  : A26       : output : 2.5 V             :         : 7         : N              
+sfp_out[59]                  : A27       : output : 2.5 V             :         : 7         : N              
+sfp_out[56]                  : A28       : output : 2.5 V             :         : 7         : N              
+pmem_q[51]                   : A29       : input  : 2.5 V             :         : 7         : N              
+GXB_GND*                     : AA1       :        :                   :         : QL0       :                
+GXB_GND*                     : AA2       :        :                   :         : QL0       :                
+GND                          : AA3       : gnd    :                   :         :           :                
+GND                          : AA4       : gnd    :                   :         :           :                
+GND                          : AA5       : gnd    :                   :         :           :                
+VCCL_GXB                     : AA6       : power  :                   : 1.2V    :           :                
+VCCA                         : AA7       : power  :                   : 2.5V    :           :                
+GND                          : AA8       : gnd    :                   :         :           :                
+VCCA                         : AA9       : power  :                   : 2.5V    :           :                
+VCCINT                       : AA10      : power  :                   : 1.2V    :           :                
+GND                          : AA11      : gnd    :                   :         :           :                
+ofifo_out[78]                : AA12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[74]                : AA13      : output : 2.5 V             :         : 3         : N              
+VCCINT                       : AA14      : power  :                   : 1.2V    :           :                
+ofifo_out[36]                : AA15      : output : 2.5 V             :         : 3         : N              
+ofifo_out[39]                : AA16      : output : 2.5 V             :         : 3         : N              
+ofifo_out[10]                : AA17      : output : 2.5 V             :         : 4         : N              
+ofifo_out[105]               : AA18      : output : 2.5 V             :         : 4         : N              
+GND                          : AA19      : gnd    :                   :         :           :                
+ofifo_out[54]                : AA20      : output : 2.5 V             :         : 4         : N              
+sfp_out[0]                   : AA21      : output : 2.5 V             :         : 4         : N              
+sfp_out[82]                  : AA22      : output : 2.5 V             :         : 5         : N              
+VCCIO5                       : AA23      : power  :                   : 2.5V    : 5         :                
+VCCIO5                       : AA24      : power  :                   : 2.5V    : 5         :                
+pmem_q[31]                   : AA25      : input  : 2.5 V             :         : 5         : N              
+pmem_q[110]                  : AA26      : input  : 2.5 V             :         : 5         : N              
+pmem_q[30]                   : AA27      : input  : 2.5 V             :         : 5         : N              
+sfp_out[30]                  : AA28      : output : 2.5 V             :         : 5         : N              
+sfp_out[17]                  : AA29      : output : 2.5 V             :         : 5         : N              
+sfp_out[16]                  : AA30      : output : 2.5 V             :         : 5         : N              
+GND                          : AB1       : gnd    :                   :         :           :                
+GND                          : AB2       : gnd    :                   :         :           :                
+GXB_NC                       : AB3       :        :                   :         : QL0       :                
+GXB_NC                       : AB4       :        :                   :         : QL0       :                
+GND                          : AB5       : gnd    :                   :         :           :                
+GND                          : AB6       : gnd    :                   :         :           :                
+GND                          : AB7       : gnd    :                   :         :           :                
+VCCINT                       : AB8       : power  :                   : 1.2V    :           :                
+CONF_DONE                    : AB9       :        :                   :         : 3         :                
+GND                          : AB10      : gnd    :                   :         :           :                
+ofifo_out[79]                : AB11      : output : 2.5 V             :         : 3         : N              
+VCCIO3                       : AB12      : power  :                   : 2.5V    : 3         :                
+ofifo_out[46]                : AB13      : output : 2.5 V             :         : 3         : N              
+ofifo_out[38]                : AB14      : output : 2.5 V             :         : 3         : N              
+VCCIO3                       : AB15      : power  :                   : 2.5V    : 3         :                
+ofifo_out[16]                : AB16      : output : 2.5 V             :         : 3         : N              
+ofifo_out[98]                : AB17      : output : 2.5 V             :         : 4         : N              
+VCCIO4                       : AB18      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AB19      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AB20      : power  :                   : 2.5V    : 4         :                
+sfp_out[10]                  : AB21      : output : 2.5 V             :         : 4         : N              
+sfp_out[11]                  : AB22      : output : 2.5 V             :         : 4         : N              
+VCCD_PLL                     : AB23      : power  :                   : 1.2V    :           :                
+VCCA                         : AB24      : power  :                   : 2.5V    :           :                
+sfp_out[83]                  : AB25      : output : 2.5 V             :         : 5         : N              
+pmem_q[77]                   : AB26      : input  : 2.5 V             :         : 5         : N              
+sfp_out[66]                  : AB27      : output : 2.5 V             :         : 5         : N              
+sfp_out[105]                 : AB28      : output : 2.5 V             :         : 5         : N              
+sfp_out[22]                  : AB29      : output : 2.5 V             :         : 5         : N              
+pmem_q[76]                   : AB30      : input  : 2.5 V             :         : 5         : N              
+GXB_GND*                     : AC1       :        :                   :         : QL0       :                
+GXB_GND*                     : AC2       :        :                   :         : QL0       :                
+GND                          : AC3       : gnd    :                   :         :           :                
+GND                          : AC4       : gnd    :                   :         :           :                
+GND                          : AC5       : gnd    :                   :         :           :                
+GND                          : AC6       : gnd    :                   :         :           :                
+MSEL2                        : AC7       :        :                   :         : 3         :                
+MSEL3                        : AC8       :        :                   :         : 3         :                
+VCCIO3                       : AC9       : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AC10      : power  :                   : 2.5V    : 3         :                
+GND                          : AC11      : gnd    :                   :         :           :                
+VCCIO3                       : AC12      : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AC13      : power  :                   : 2.5V    : 3         :                
+GND                          : AC14      : gnd    :                   :         :           :                
+VCCIO3                       : AC15      : power  :                   : 2.5V    : 3         :                
+ofifo_out[34]                : AC16      : output : 2.5 V             :         : 3         : N              
+GND                          : AC17      : gnd    :                   :         :           :                
+VCCIO4                       : AC18      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AC19      : power  :                   : 2.5V    : 4         :                
+GND                          : AC20      : gnd    :                   :         :           :                
+VCCIO4                       : AC21      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AC22      : power  :                   : 2.5V    : 4         :                
+GND                          : AC23      : gnd    :                   :         :           :                
+GND                          : AC24      : gnd    :                   :         :           :                
+sfp_out[84]                  : AC25      : output : 2.5 V             :         : 5         : N              
+GND                          : AC26      : gnd    :                   :         :           :                
+sfp_out[93]                  : AC27      : output : 2.5 V             :         : 5         : N              
+ofifo_out[121]               : AC28      : output : 2.5 V             :         : 5         : N              
+GND                          : AC29      : gnd    :                   :         :           :                
+sfp_out[74]                  : AC30      : output : 2.5 V             :         : 5         : N              
+GND                          : AD1       : gnd    :                   :         :           :                
+GND                          : AD2       : gnd    :                   :         :           :                
+VCCA_GXB                     : AD3       : power  :                   : 2.5V    :           :                
+VCCL_GXB                     : AD4       : power  :                   : 1.2V    :           :                
+GND                          : AD5       : gnd    :                   :         :           :                
+inst[25]                     : AD6       : input  : 2.5 V             :         : 3         : N              
+MSEL0                        : AD7       :        :                   :         : 3         :                
+MSEL1                        : AD8       :        :                   :         : 3         :                
+xmem_q[6]                    : AD9       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[88]                : AD10      : output : 2.5 V             :         : 3         : N              
+VCCIO3                       : AD11      : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AD12      : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AD13      : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AD14      : power  :                   : 2.5V    : 3         :                
+VCCIO3                       : AD15      : power  :                   : 2.5V    : 3         :                
+ofifo_out[0]                 : AD16      : output : 2.5 V             :         : 4         : N              
+VCCIO4                       : AD17      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AD18      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AD19      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AD20      : power  :                   : 2.5V    : 4         :                
+VCCIO4                       : AD21      : power  :                   : 2.5V    : 4         :                
+inst[26]                     : AD22      : input  : 2.5 V             :         : 4         : N              
+pmem_q[5]                    : AD23      : input  : 2.5 V             :         : 4         : N              
+inst[9]                      : AD24      : input  : 2.5 V             :         : 4         : N              
+sfp_out[80]                  : AD25      : output : 2.5 V             :         : 5         : N              
+sfp_out[26]                  : AD26      : output : 2.5 V             :         : 5         : N              
+sfp_out[95]                  : AD27      : output : 2.5 V             :         : 5         : N              
+sfp_out[89]                  : AD28      : output : 2.5 V             :         : 5         : N              
+sfp_out[92]                  : AD29      : output : 2.5 V             :         : 5         : N              
+sfp_out[79]                  : AD30      : output : 2.5 V             :         : 5         : N              
+RREF                         : AE1       :        :                   :         :           :                
+GND                          : AE2       : gnd    :                   :         :           :                
+ofifo_out[72]                : AE3       : output : 2.5 V             :         : 3         : N              
+ofifo_out[91]                : AE4       : output : 2.5 V             :         : 3         : N              
+inst[19]                     : AE5       : input  : 2.5 V             :         : 3         : N              
+inst[29]                     : AE6       : input  : 2.5 V             :         : 3         : N              
+~ALTERA_NCEO~ / RESERVED_OUTPUT_OPEN_DRAIN : AE7       : output : 2.5 V             :         : 3         : N              
+inst[24]                     : AE8       : input  : 2.5 V             :         : 3         : N              
+inst[10]                     : AE9       : input  : 2.5 V             :         : 3         : N              
+inst[1]                      : AE10      : input  : 2.5 V             :         : 3         : N              
+xmem_q[5]                    : AE11      : input  : 2.5 V             :         : 3         : N              
+ofifo_out[82]                : AE12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[75]                : AE13      : output : 2.5 V             :         : 3         : N              
+ofifo_out[21]                : AE14      : output : 2.5 V             :         : 3         : N              
+ofifo_out[25]                : AE15      : output : 2.5 V             :         : 3         : N              
+ofifo_out[96]                : AE16      : output : 2.5 V             :         : 4         : N              
+ofifo_out[5]                 : AE17      : output : 2.5 V             :         : 4         : N              
+ofifo_out[106]               : AE18      : output : 2.5 V             :         : 4         : N              
+ofifo_out[40]                : AE19      : output : 2.5 V             :         : 4         : N              
+ofifo_out[51]                : AE20      : output : 2.5 V             :         : 4         : N              
+ofifo_out[50]                : AE21      : output : 2.5 V             :         : 4         : N              
+inst[21]                     : AE22      : input  : 2.5 V             :         : 4         : N              
+sfp_out[25]                  : AE23      : output : 2.5 V             :         : 4         : N              
+pmem_q[29]                   : AE24      : input  : 2.5 V             :         : 4         : N              
+pmem_q[94]                   : AE25      : input  : 2.5 V             :         : 5         : N              
+sfp_out[81]                  : AE26      : output : 2.5 V             :         : 5         : N              
+sfp_out[88]                  : AE27      : output : 2.5 V             :         : 5         : N              
+sfp_out[87]                  : AE28      : output : 2.5 V             :         : 5         : N              
+pmem_q[95]                   : AE29      : input  : 2.5 V             :         : 5         : N              
+sfp_out[23]                  : AE30      : output : 2.5 V             :         : 5         : N              
+GND                          : AF1       : gnd    :                   :         :           :                
+GND                          : AF2       : gnd    :                   :         :           :                
+xmem_q[4]                    : AF3       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[27]                : AF4       : output : 2.5 V             :         : 3         : N              
+GND                          : AF5       : gnd    :                   :         :           :                
+inst[23]                     : AF6       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[90]                : AF7       : output : 2.5 V             :         : 3         : N              
+GND                          : AF8       : gnd    :                   :         :           :                
+inst[11]                     : AF9       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[92]                : AF10      : output : 2.5 V             :         : 3         : N              
+GND                          : AF11      : gnd    :                   :         :           :                
+xmem_q[20]                   : AF12      : input  : 2.5 V             :         : 3         : N              
+ofifo_out[73]                : AF13      : output : 2.5 V             :         : 3         : N              
+GND                          : AF14      : gnd    :                   :         :           :                
+ofifo_out[32]                : AF15      : output : 2.5 V             :         : 3         : N              
+ofifo_out[4]                 : AF16      : output : 2.5 V             :         : 4         : N              
+GND                          : AF17      : gnd    :                   :         :           :                
+inst[6]                      : AF18      : input  : 2.5 V             :         : 4         : N              
+ofifo_out[103]               : AF19      : output : 2.5 V             :         : 4         : N              
+GND                          : AF20      : gnd    :                   :         :           :                
+ofifo_out[53]                : AF21      : output : 2.5 V             :         : 4         : N              
+ofifo_out[63]                : AF22      : output : 2.5 V             :         : 4         : N              
+GND                          : AF23      : gnd    :                   :         :           :                
+inst[8]                      : AF24      : input  : 2.5 V             :         : 4         : N              
+inst[32]                     : AF25      : input  : 2.5 V             :         : 4         : N              
+GND                          : AF26      : gnd    :                   :         :           :                
+sfp_out[91]                  : AF27      : output : 2.5 V             :         : 5         : N              
+pmem_q[78]                   : AF28      : input  : 2.5 V             :         : 5         : N              
+GND                          : AF29      : gnd    :                   :         :           :                
+pmem_q[92]                   : AF30      : input  : 2.5 V             :         : 5         : N              
+NC                           : AG1       :        :                   :         :           :                
+GND                          : AG2       : gnd    :                   :         :           :                
+ofifo_out[18]                : AG3       : output : 2.5 V             :         : 3         : N              
+ofifo_out[23]                : AG4       : output : 2.5 V             :         : 3         : N              
+ofifo_out[94]                : AG5       : output : 2.5 V             :         : 3         : N              
+inst[18]                     : AG6       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[45]                : AG7       : output : 2.5 V             :         : 3         : N              
+ofifo_out[42]                : AG8       : output : 2.5 V             :         : 3         : N              
+ofifo_out[87]                : AG9       : output : 2.5 V             :         : 3         : N              
+ofifo_out[70]                : AG10      : output : 2.5 V             :         : 3         : N              
+ofifo_out[67]                : AG11      : output : 2.5 V             :         : 3         : N              
+ofifo_out[76]                : AG12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[66]                : AG13      : output : 2.5 V             :         : 3         : N              
+ofifo_out[41]                : AG14      : output : 2.5 V             :         : 3         : N              
+ofifo_out[47]                : AG15      : output : 2.5 V             :         : 3         : N              
+ofifo_out[9]                 : AG16      : output : 2.5 V             :         : 4         : N              
+ofifo_out[7]                 : AG17      : output : 2.5 V             :         : 4         : N              
+ofifo_out[109]               : AG18      : output : 2.5 V             :         : 4         : N              
+ofifo_out[99]                : AG19      : output : 2.5 V             :         : 4         : N              
+ofifo_out[60]                : AG20      : output : 2.5 V             :         : 4         : N              
+ofifo_out[61]                : AG21      : output : 2.5 V             :         : 4         : N              
+ofifo_out[56]                : AG22      : output : 2.5 V             :         : 4         : N              
+sfp_out[15]                  : AG23      : output : 2.5 V             :         : 4         : N              
+pmem_q[127]                  : AG24      : input  : 2.5 V             :         : 4         : N              
+sfp_out[24]                  : AG25      : output : 2.5 V             :         : 4         : N              
+sfp_out[101]                 : AG26      : output : 2.5 V             :         : 4         : N              
+sfp_out[103]                 : AG27      : output : 2.5 V             :         : 4         : N              
+pmem_q[111]                  : AG28      : input  : 2.5 V             :         : 4         : N              
+pmem_q[93]                   : AG29      : input  : 2.5 V             :         : 5         : N              
+sfp_out[28]                  : AG30      : output : 2.5 V             :         : 5         : N              
+NC                           : AH1       :        :                   :         :           :                
+inst[0]                      : AH2       : input  : 2.5 V             :         : 3         : N              
+xmem_q[7]                    : AH3       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[84]                : AH4       : output : 2.5 V             :         : 3         : N              
+ofifo_out[95]                : AH5       : output : 2.5 V             :         : 3         : N              
+ofifo_out[80]                : AH6       : output : 2.5 V             :         : 3         : N              
+ofifo_out[69]                : AH7       : output : 2.5 V             :         : 3         : N              
+ofifo_out[64]                : AH8       : output : 2.5 V             :         : 3         : N              
+ofifo_out[93]                : AH9       : output : 2.5 V             :         : 3         : N              
+ofifo_out[86]                : AH10      : output : 2.5 V             :         : 3         : N              
+ofifo_out[71]                : AH11      : output : 2.5 V             :         : 3         : N              
+ofifo_out[77]                : AH12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[65]                : AH13      : output : 2.5 V             :         : 3         : N              
+ofifo_out[43]                : AH14      : output : 2.5 V             :         : 3         : N              
+ofifo_out[1]                 : AH15      : output : 2.5 V             :         : 3         : N              
+ofifo_out[8]                 : AH16      : output : 2.5 V             :         : 3         : N              
+ofifo_out[104]               : AH17      : output : 2.5 V             :         : 4         : N              
+ofifo_out[110]               : AH18      : output : 2.5 V             :         : 4         : N              
+ofifo_out[111]               : AH19      : output : 2.5 V             :         : 4         : N              
+ofifo_out[55]                : AH20      : output : 2.5 V             :         : 4         : N              
+ofifo_out[58]                : AH21      : output : 2.5 V             :         : 4         : N              
+ofifo_out[62]                : AH22      : output : 2.5 V             :         : 4         : N              
+sfp_out[116]                 : AH23      : output : 2.5 V             :         : 4         : N              
+pmem_q[124]                  : AH24      : input  : 2.5 V             :         : 4         : N              
+sfp_out[13]                  : AH25      : output : 2.5 V             :         : 4         : N              
+sfp_out[18]                  : AH26      : output : 2.5 V             :         : 4         : N              
+pmem_q[13]                   : AH27      : input  : 2.5 V             :         : 4         : N              
+pmem_q[44]                   : AH28      : input  : 2.5 V             :         : 4         : N              
+pmem_q[28]                   : AH29      : input  : 2.5 V             :         : 5         : N              
+sfp_out[27]                  : AH30      : output : 2.5 V             :         : 5         : N              
+nSTATUS                      : AJ1       :        :                   :         : 3         :                
+GND                          : AJ2       : gnd    :                   :         :           :                
+ofifo_out[85]                : AJ3       : output : 2.5 V             :         : 3         : N              
+ofifo_out[89]                : AJ4       : output : 2.5 V             :         : 3         : N              
+GND                          : AJ5       : gnd    :                   :         :           :                
+xmem_q[21]                   : AJ6       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[33]                : AJ7       : output : 2.5 V             :         : 3         : N              
+GND                          : AJ8       : gnd    :                   :         :           :                
+ofifo_out[19]                : AJ9       : output : 2.5 V             :         : 3         : N              
+ofifo_out[68]                : AJ10      : output : 2.5 V             :         : 3         : N              
+GND                          : AJ11      : gnd    :                   :         :           :                
+ofifo_out[2]                 : AJ12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[15]                : AJ13      : output : 2.5 V             :         : 3         : N              
+GND                          : AJ14      : gnd    :                   :         :           :                
+ofifo_out[3]                 : AJ15      : output : 2.5 V             :         : 4         : N              
+pmem_q[9]                    : AJ16      : input  : 2.5 V             :         : 4         : N              
+GND                          : AJ17      : gnd    :                   :         :           :                
+ofifo_out[101]               : AJ18      : output : 2.5 V             :         : 4         : N              
+ofifo_out[108]               : AJ19      : output : 2.5 V             :         : 4         : N              
+GND                          : AJ20      : gnd    :                   :         :           :                
+ofifo_out[49]                : AJ21      : output : 2.5 V             :         : 4         : N              
+ofifo_out[52]                : AJ22      : output : 2.5 V             :         : 4         : N              
+GND                          : AJ23      : gnd    :                   :         :           :                
+sfp_out[41]                  : AJ24      : output : 2.5 V             :         : 4         : N              
+sfp_out[104]                 : AJ25      : output : 2.5 V             :         : 4         : N              
+GND                          : AJ26      : gnd    :                   :         :           :                
+pmem_q[14]                   : AJ27      : input  : 2.5 V             :         : 4         : N              
+sfp_out[12]                  : AJ28      : output : 2.5 V             :         : 4         : N              
+GND                          : AJ29      : gnd    :                   :         :           :                
+pmem_q[79]                   : AJ30      : input  : 2.5 V             :         : 5         : N              
+NC                           : AK2       :        :                   :         :           :                
+ofifo_out[83]                : AK3       : output : 2.5 V             :         : 3         : N              
+ofifo_out[81]                : AK4       : output : 2.5 V             :         : 3         : N              
+xmem_q[23]                   : AK5       : input  : 2.5 V             :         : 3         : N              
+xmem_q[22]                   : AK6       : input  : 2.5 V             :         : 3         : N              
+ofifo_out[35]                : AK7       : output : 2.5 V             :         : 3         : N              
+ofifo_out[31]                : AK8       : output : 2.5 V             :         : 3         : N              
+ofifo_out[44]                : AK9       : output : 2.5 V             :         : 3         : N              
+ofifo_out[17]                : AK10      : output : 2.5 V             :         : 3         : N              
+ofifo_out[37]                : AK11      : output : 2.5 V             :         : 3         : N              
+ofifo_valid                  : AK12      : output : 2.5 V             :         : 3         : N              
+ofifo_out[11]                : AK13      : output : 2.5 V             :         : 3         : N              
+ofifo_out[12]                : AK14      : output : 2.5 V             :         : 3         : N              
+ofifo_out[14]                : AK15      : output : 2.5 V             :         : 4         : N              
+pmem_q[8]                    : AK16      : input  : 2.5 V             :         : 4         : N              
+ofifo_out[6]                 : AK17      : output : 2.5 V             :         : 4         : N              
+ofifo_out[107]               : AK18      : output : 2.5 V             :         : 4         : N              
+ofifo_out[102]               : AK19      : output : 2.5 V             :         : 4         : N              
+ofifo_out[97]                : AK20      : output : 2.5 V             :         : 4         : N              
+ofifo_out[100]               : AK21      : output : 2.5 V             :         : 4         : N              
+ofifo_out[59]                : AK22      : output : 2.5 V             :         : 4         : N              
+sfp_out[120]                 : AK23      : output : 2.5 V             :         : 4         : N              
+sfp_out[6]                   : AK24      : output : 2.5 V             :         : 4         : N              
+sfp_out[119]                 : AK25      : output : 2.5 V             :         : 4         : N              
+sfp_out[114]                 : AK26      : output : 2.5 V             :         : 4         : N              
+sfp_out[1]                   : AK27      : output : 2.5 V             :         : 4         : N              
+pmem_q[126]                  : AK28      : input  : 2.5 V             :         : 4         : N              
+sfp_out[4]                   : AK29      : output : 2.5 V             :         : 4         : N              
+nCONFIG                      : B1        :        :                   :         : 9         :                
+GND                          : B2        : gnd    :                   :         :           :                
+~ALTERA_DCLK~                : B3        : output : 2.5 V             :         : 9         : N              
+~ALTERA_NCSO~ / RESERVED_INPUT_WITH_WEAK_PULLUP : B4        : input  : 2.5 V             :         : 9         : N              
+GND                          : B5        : gnd    :                   :         :           :                
+sfp_out[37]                  : B6        : output : 2.5 V             :         : 8         : N              
+ofifo_out[30]                : B7        : output : 2.5 V             :         : 8         : N              
+GND                          : B8        : gnd    :                   :         :           :                
+pmem_q[62]                   : B9        : input  : 2.5 V             :         : 8         : N              
+ofifo_out[124]               : B10       : output : 2.5 V             :         : 8         : N              
+GND                          : B11       : gnd    :                   :         :           :                
+ofifo_out[24]                : B12       : output : 2.5 V             :         : 8         : N              
+ofifo_out[113]               : B13       : output : 2.5 V             :         : 8         : N              
+GND                          : B14       : gnd    :                   :         :           :                
+GND+                         : B15       :        :                   :         : 7         :                
+sfp_out[38]                  : B16       : output : 2.5 V             :         : 7         : N              
+GND                          : B17       : gnd    :                   :         :           :                
+sfp_out[126]                 : B18       : output : 2.5 V             :         : 7         : N              
+sfp_out[125]                 : B19       : output : 2.5 V             :         : 7         : N              
+GND                          : B20       : gnd    :                   :         :           :                
+pmem_q[42]                   : B21       : input  : 2.5 V             :         : 7         : N              
+sfp_out[52]                  : B22       : output : 2.5 V             :         : 7         : N              
+GND                          : B23       : gnd    :                   :         :           :                
+pmem_q[103]                  : B24       : input  : 2.5 V             :         : 7         : N              
+sfp_out[40]                  : B25       : output : 2.5 V             :         : 7         : N              
+GND                          : B26       : gnd    :                   :         :           :                
+sfp_out[62]                  : B27       : output : 2.5 V             :         : 7         : N              
+sfp_out[51]                  : B28       : output : 2.5 V             :         : 7         : N              
+GND                          : B29       : gnd    :                   :         :           :                
+pmem_q[57]                   : B30       : input  : 2.5 V             :         : 7         : N              
+nCE                          : C1        :        :                   :         : 9         :                
+inst[28]                     : C2        : input  : 2.5 V             :         : 8         : N              
+inst[7]                      : C3        : input  : 2.5 V             :         : 8         : N              
+sfp_out[106]                 : C4        : output : 2.5 V             :         : 8         : N              
+inst[34]                     : C5        : input  : 2.5 V             :         : 8         : N              
+sfp_out[21]                  : C6        : output : 2.5 V             :         : 8         : N              
+ofifo_out[127]               : C7        : output : 2.5 V             :         : 8         : N              
+xmem_q[11]                   : C8        : input  : 2.5 V             :         : 8         : N              
+xmem_q[10]                   : C9        : input  : 2.5 V             :         : 8         : N              
+ofifo_out[22]                : C10       : output : 2.5 V             :         : 8         : N              
+ofifo_out[26]                : C11       : output : 2.5 V             :         : 8         : N              
+xmem_q[17]                   : C12       : input  : 2.5 V             :         : 8         : N              
+pmem_q[47]                   : C13       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[125]               : C14       : output : 2.5 V             :         : 8         : N              
+xmem_q[31]                   : C15       : input  : 2.5 V             :         : 8         : N              
+pmem_q[61]                   : C16       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[122]               : C17       : output : 2.5 V             :         : 7         : N              
+sfp_out[46]                  : C18       : output : 2.5 V             :         : 7         : N              
+sfp_out[121]                 : C19       : output : 2.5 V             :         : 7         : N              
+sfp_out[43]                  : C20       : output : 2.5 V             :         : 7         : N              
+pmem_q[112]                  : C21       : input  : 2.5 V             :         : 7         : N              
+pmem_q[37]                   : C22       : input  : 2.5 V             :         : 7         : N              
+sfp_out[32]                  : C23       : output : 2.5 V             :         : 7         : N              
+pmem_q[122]                  : C24       : input  : 2.5 V             :         : 7         : N              
+sfp_out[113]                 : C25       : output : 2.5 V             :         : 7         : N              
+pmem_q[117]                  : C26       : input  : 2.5 V             :         : 7         : N              
+pmem_q[71]                   : C27       : input  : 2.5 V             :         : 7         : N              
+sfp_out[44]                  : C28       : output : 2.5 V             :         : 7         : N              
+pmem_q[66]                   : C29       : input  : 2.5 V             :         : 6         : N              
+pmem_q[32]                   : C30       : input  : 2.5 V             :         : 6         : N              
+inst[16]                     : D1        : input  : 2.5 V             :         : 8         : N              
+GND                          : D2        : gnd    :                   :         :           :                
+xmem_q[9]                    : D3        : input  : 2.5 V             :         : 8         : N              
+sfp_out[3]                   : D4        : output : 2.5 V             :         : 8         : N              
+xmem_q[15]                   : D5        : input  : 2.5 V             :         : 8         : N              
+xmem_q[13]                   : D6        : input  : 2.5 V             :         : 8         : N              
+xmem_q[3]                    : D7        : input  : 2.5 V             :         : 8         : N              
+xmem_q[26]                   : D8        : input  : 2.5 V             :         : 8         : N              
+xmem_q[8]                    : D9        : input  : 2.5 V             :         : 8         : N              
+inst[5]                      : D10       : input  : 2.5 V             :         : 8         : N              
+pmem_q[108]                  : D11       : input  : 2.5 V             :         : 8         : N              
+xmem_q[18]                   : D12       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[116]               : D13       : output : 2.5 V             :         : 8         : N              
+ofifo_out[120]               : D14       : output : 2.5 V             :         : 8         : N              
+xmem_q[30]                   : D15       : input  : 2.5 V             :         : 8         : N              
+pmem_q[63]                   : D16       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[119]               : D17       : output : 2.5 V             :         : 7         : N              
+ofifo_out[118]               : D18       : output : 2.5 V             :         : 7         : N              
+sfp_out[122]                 : D19       : output : 2.5 V             :         : 7         : N              
+sfp_out[45]                  : D20       : output : 2.5 V             :         : 7         : N              
+sfp_out[112]                 : D21       : output : 2.5 V             :         : 7         : N              
+pmem_q[115]                  : D22       : input  : 2.5 V             :         : 7         : N              
+pmem_q[101]                  : D23       : input  : 2.5 V             :         : 7         : N              
+sfp_out[57]                  : D24       : output : 2.5 V             :         : 7         : N              
+sfp_out[118]                 : D25       : output : 2.5 V             :         : 7         : N              
+pmem_q[113]                  : D26       : input  : 2.5 V             :         : 7         : N              
+sfp_out[63]                  : D27       : output : 2.5 V             :         : 7         : N              
+pmem_q[70]                   : D28       : input  : 2.5 V             :         : 7         : N              
+sfp_out[78]                  : D29       : output : 2.5 V             :         : 6         : N              
+pmem_q[68]                   : D30       : input  : 2.5 V             :         : 6         : N              
+TMS                          : E1        : input  :                   :         : 9         :                
+TDI                          : E2        : input  :                   :         : 9         :                
+inst[4]                      : E3        : input  : 2.5 V             :         : 8         : N              
+inst[17]                     : E4        : input  : 2.5 V             :         : 8         : N              
+GND                          : E5        : gnd    :                   :         :           :                
+inst[3]                      : E6        : input  : 2.5 V             :         : 8         : N              
+sfp_out[124]                 : E7        : output : 2.5 V             :         : 8         : N              
+GND                          : E8        : gnd    :                   :         :           :                
+inst[20]                     : E9        : input  : 2.5 V             :         : 8         : N              
+reset                        : E10       : input  : 2.5 V             :         : 8         : N              
+GND                          : E11       : gnd    :                   :         :           :                
+xmem_q[2]                    : E12       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[123]               : E13       : output : 2.5 V             :         : 8         : N              
+GND                          : E14       : gnd    :                   :         :           :                
+ofifo_out[28]                : E15       : output : 2.5 V             :         : 8         : N              
+ofifo_out[114]               : E16       : output : 2.5 V             :         : 8         : N              
+GND                          : E17       : gnd    :                   :         :           :                
+pmem_q[114]                  : E18       : input  : 2.5 V             :         : 7         : N              
+pmem_q[119]                  : E19       : input  : 2.5 V             :         : 7         : N              
+GND                          : E20       : gnd    :                   :         :           :                
+sfp_out[115]                 : E21       : output : 2.5 V             :         : 7         : N              
+pmem_q[118]                  : E22       : input  : 2.5 V             :         : 7         : N              
+GND                          : E23       : gnd    :                   :         :           :                
+pmem_q[121]                  : E24       : input  : 2.5 V             :         : 7         : N              
+pmem_q[72]                   : E25       : input  : 2.5 V             :         : 7         : N              
+GND                          : E26       : gnd    :                   :         :           :                
+sfp_out[61]                  : E27       : output : 2.5 V             :         : 6         : N              
+sfp_out[60]                  : E28       : output : 2.5 V             :         : 6         : N              
+GND                          : E29       : gnd    :                   :         :           :                
+pmem_q[106]                  : E30       : input  : 2.5 V             :         : 6         : N              
+TDO                          : F1        : output :                   :         : 9         :                
+TCK                          : F2        : input  :                   :         : 9         :                
+GND                          : F3        : gnd    :                   :         :           :                
+inst[12]                     : F4        : input  : 2.5 V             :         : 8         : N              
+inst[13]                     : F5        : input  : 2.5 V             :         : 8         : N              
+xmem_q[25]                   : F6        : input  : 2.5 V             :         : 8         : N              
+inst[2]                      : F7        : input  : 2.5 V             :         : 8         : N              
+inst[31]                     : F8        : input  : 2.5 V             :         : 8         : N              
+inst[15]                     : F9        : input  : 2.5 V             :         : 8         : N              
+xmem_q[12]                   : F10       : input  : 2.5 V             :         : 8         : N              
+sfp_out[2]                   : F11       : output : 2.5 V             :         : 8         : N              
+xmem_q[16]                   : F12       : input  : 2.5 V             :         : 8         : N              
+ofifo_out[20]                : F13       : output : 2.5 V             :         : 8         : N              
+ofifo_out[115]               : F14       : output : 2.5 V             :         : 8         : N              
+ofifo_out[117]               : F15       : output : 2.5 V             :         : 8         : N              
+sfp_out[117]                 : F16       : output : 2.5 V             :         : 8         : N              
+pmem_q[34]                   : F17       : input  : 2.5 V             :         : 7         : N              
+pmem_q[43]                   : F18       : input  : 2.5 V             :         : 7         : N              
+pmem_q[123]                  : F19       : input  : 2.5 V             :         : 7         : N              
+pmem_q[107]                  : F20       : input  : 2.5 V             :         : 7         : N              
+pmem_q[99]                   : F21       : input  : 2.5 V             :         : 7         : N              
+sfp_out[49]                  : F22       : output : 2.5 V             :         : 7         : N              
+pmem_q[105]                  : F23       : input  : 2.5 V             :         : 7         : N              
+pmem_q[52]                   : F24       : input  : 2.5 V             :         : 7         : N              
+pmem_q[73]                   : F25       : input  : 2.5 V             :         : 7         : N              
+sfp_out[72]                  : F26       : output : 2.5 V             :         : 6         : N              
+sfp_out[67]                  : F27       : output : 2.5 V             :         : 6         : N              
+sfp_out[65]                  : F28       : output : 2.5 V             :         : 6         : N              
+sfp_out[73]                  : F29       : output : 2.5 V             :         : 6         : N              
+pmem_q[96]                   : F30       : input  : 2.5 V             :         : 6         : N              
+GND                          : G1        : gnd    :                   :         :           :                
+GND                          : G2        : gnd    :                   :         :           :                
+GND                          : G3        : gnd    :                   :         :           :                
+GND                          : G4        : gnd    :                   :         :           :                
+GND                          : G5        : gnd    :                   :         :           :                
+xmem_q[24]                   : G6        : input  : 2.5 V             :         : 8         : N              
+inst[27]                     : G7        : input  : 2.5 V             :         : 8         : N              
+xmem_q[27]                   : G8        : input  : 2.5 V             :         : 8         : N              
+~ALTERA_ASDO_DATA1~ / RESERVED_INPUT_WITH_WEAK_PULLUP : G9        : input  : 2.5 V             :         : 9         : N              
+xmem_q[14]                   : G10       : input  : 2.5 V             :         : 8         : N              
+xmem_q[1]                    : G11       : input  : 2.5 V             :         : 8         : N              
+xmem_q[19]                   : G12       : input  : 2.5 V             :         : 8         : N              
+sfp_out[33]                  : G13       : output : 2.5 V             :         : 8         : N              
+sfp_out[36]                  : G14       : output : 2.5 V             :         : 8         : N              
+sfp_out[127]                 : G15       : output : 2.5 V             :         : 8         : N              
+pmem_q[36]                   : G16       : input  : 2.5 V             :         : 7         : N              
+pmem_q[39]                   : G17       : input  : 2.5 V             :         : 7         : N              
+pmem_q[35]                   : G18       : input  : 2.5 V             :         : 7         : N              
+VCCIO7                       : G19       : power  :                   : 2.5V    : 7         :                
+pmem_q[120]                  : G20       : input  : 2.5 V             :         : 7         : N              
+pmem_q[58]                   : G21       : input  : 2.5 V             :         : 7         : N              
+pmem_q[53]                   : G22       : input  : 2.5 V             :         : 7         : N              
+pmem_q[102]                  : G23       : input  : 2.5 V             :         : 7         : N              
+sfp_out[96]                  : G24       : output : 2.5 V             :         : 7         : N              
+pmem_q[69]                   : G25       : input  : 2.5 V             :         : 7         : N              
+sfp_out[68]                  : G26       : output : 2.5 V             :         : 6         : N              
+sfp_out[75]                  : G27       : output : 2.5 V             :         : 6         : N              
+pmem_q[67]                   : G28       : input  : 2.5 V             :         : 6         : N              
+pmem_q[64]                   : G29       : input  : 2.5 V             :         : 6         : N              
+sfp_out[100]                 : G30       : output : 2.5 V             :         : 6         : N              
+GND                          : H1        : gnd    :                   :         :           :                
+GND                          : H2        : gnd    :                   :         :           :                
+GXB_NC                       : H3        :        :                   :         : QL1       :                
+GXB_NC                       : H4        :        :                   :         : QL1       :                
+GND                          : H5        : gnd    :                   :         :           :                
+GND                          : H6        : gnd    :                   :         :           :                
+VCCIO9                       : H7        : power  :                   : 2.5V    : 9         :                
+GND                          : H8        : gnd    :                   :         :           :                
+inst[30]                     : H9        : input  : 2.5 V             :         : 8         : N              
+VCCIO8                       : H10       : power  :                   : 2.5V    : 8         :                
+GND                          : H11       : gnd    :                   :         :           :                
+VCCIO8                       : H12       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : H13       : power  :                   : 2.5V    : 8         :                
+GND                          : H14       : gnd    :                   :         :           :                
+VCCIO8                       : H15       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : H16       : power  :                   : 2.5V    : 8         :                
+GND                          : H17       : gnd    :                   :         :           :                
+VCCIO7                       : H18       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : H19       : power  :                   : 2.5V    : 7         :                
+GND                          : H20       : gnd    :                   :         :           :                
+VCCIO7                       : H21       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : H22       : power  :                   : 2.5V    : 7         :                
+GND                          : H23       : gnd    :                   :         :           :                
+sfp_out[98]                  : H24       : output : 2.5 V             :         : 7         : N              
+pmem_q[54]                   : H25       : input  : 2.5 V             :         : 6         : N              
+GND                          : H26       : gnd    :                   :         :           :                
+sfp_out[50]                  : H27       : output : 2.5 V             :         : 6         : N              
+pmem_q[50]                   : H28       : input  : 2.5 V             :         : 6         : N              
+GND                          : H29       : gnd    :                   :         :           :                
+sfp_out[109]                 : H30       : output : 2.5 V             :         : 6         : N              
+GXB_GND*                     : J1        :        :                   :         : QL1       :                
+GXB_GND*                     : J2        :        :                   :         : QL1       :                
+GND                          : J3        : gnd    :                   :         :           :                
+GND                          : J4        : gnd    :                   :         :           :                
+GND                          : J5        : gnd    :                   :         :           :                
+VCCA                         : J6        : power  :                   : 2.5V    :           :                
+GND                          : J7        : gnd    :                   :         :           :                
+GND                          : J8        : gnd    :                   :         :           :                
+inst[14]                     : J9        : input  : 2.5 V             :         : 8         : N              
+VCCIO8                       : J10       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J11       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J12       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J13       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J14       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J15       : power  :                   : 2.5V    : 8         :                
+VCCIO8                       : J16       : power  :                   : 2.5V    : 8         :                
+VCCIO7                       : J17       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : J18       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : J19       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : J20       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : J21       : power  :                   : 2.5V    : 7         :                
+VCCIO7                       : J22       : power  :                   : 2.5V    : 7         :                
+VCCD_PLL                     : J23       : power  :                   : 1.2V    :           :                
+GND                          : J24       : gnd    :                   :         :           :                
+pmem_q[59]                   : J25       : input  : 2.5 V             :         : 6         : N              
+pmem_q[65]                   : J26       : input  : 2.5 V             :         : 6         : N              
+sfp_out[55]                  : J27       : output : 2.5 V             :         : 6         : N              
+pmem_q[56]                   : J28       : input  : 2.5 V             :         : 6         : N              
+pmem_q[83]                   : J29       : input  : 2.5 V             :         : 6         : N              
+pmem_q[90]                   : J30       : input  : 2.5 V             :         : 6         : N              
+GND                          : K1        : gnd    :                   :         :           :                
+GND                          : K2        : gnd    :                   :         :           :                
+GXB_NC                       : K3        :        :                   :         : QL1       :                
+GXB_NC                       : K4        :        :                   :         : QL1       :                
+VCCL_GXB                     : K5        : power  :                   : 1.2V    :           :                
+VCCD_PLL                     : K6        : power  :                   : 1.2V    :           :                
+GND                          : K7        : gnd    :                   :         :           :                
+GND                          : K8        : gnd    :                   :         :           :                
+VCCINT                       : K9        : power  :                   : 1.2V    :           :                
+VCC_CLKIN8B                  : K10       : power  :                   : 2.5V    : 8B        :                
+GXB_GND*                     : K11       :        :                   :         : 8B        :                
+GND                          : K12       : gnd    :                   :         :           :                
+VCCINT                       : K13       : power  :                   : 1.2V    :           :                
+GND                          : K14       : gnd    :                   :         :           :                
+GXB_GND*                     : K15       :        :                   :         : 8A        :                
+VCC_CLKIN8A                  : K16       : power  :                   : 2.5V    : 8A        :                
+pmem_q[125]                  : K17       : input  : 2.5 V             :         : 7         : N              
+pmem_q[60]                   : K18       : input  : 2.5 V             :         : 7         : N              
+pmem_q[6]                    : K19       : input  : 2.5 V             :         : 7         : N              
+GND                          : K20       : gnd    :                   :         :           :                
+sfp_out[58]                  : K21       : output : 2.5 V             :         : 7         : N              
+sfp_out[97]                  : K22       : output : 2.5 V             :         : 7         : N              
+VCCA                         : K23       : power  :                   : 2.5V    :           :                
+sfp_out[76]                  : K24       : output : 2.5 V             :         : 6         : N              
+pmem_q[74]                   : K25       : input  : 2.5 V             :         : 6         : N              
+pmem_q[48]                   : K26       : input  : 2.5 V             :         : 6         : N              
+pmem_q[49]                   : K27       : input  : 2.5 V             :         : 6         : N              
+pmem_q[75]                   : K28       : input  : 2.5 V             :         : 6         : N              
+pmem_q[86]                   : K29       : input  : 2.5 V             :         : 6         : N              
+pmem_q[81]                   : K30       : input  : 2.5 V             :         : 6         : N              
+GXB_GND*                     : L1        :        :                   :         : QL1       :                
+GXB_GND*                     : L2        :        :                   :         : QL1       :                
+GND                          : L3        : gnd    :                   :         :           :                
+GND                          : L4        : gnd    :                   :         :           :                
+GND                          : L5        : gnd    :                   :         :           :                
+VCCH_GXB                     : L6        : power  :                   : 2.5V    :           :                
+GND                          : L7        : gnd    :                   :         :           :                
+VCCA                         : L8        : power  :                   : 2.5V    :           :                
+GND                          : L9        : gnd    :                   :         :           :                
+GXB_GND*                     : L10       :        :                   :         : 8B        :                
+GXB_GND*                     : L11       :        :                   :         : 8B        :                
+VCCINT                       : L12       : power  :                   : 1.2V    :           :                
+GND                          : L13       : gnd    :                   :         :           :                
+VCCINT                       : L14       : power  :                   : 1.2V    :           :                
+GXB_GND*                     : L15       :        :                   :         : 8A        :                
+VCCINT                       : L16       : power  :                   : 1.2V    :           :                
+GND                          : L17       : gnd    :                   :         :           :                
+VCCINT                       : L18       : power  :                   : 1.2V    :           :                
+GND                          : L19       : gnd    :                   :         :           :                
+VCCINT                       : L20       : power  :                   : 1.2V    :           :                
+GND                          : L21       : gnd    :                   :         :           :                
+VCCIO6                       : L22       : power  :                   : 2.5V    : 6         :                
+GND                          : L23       : gnd    :                   :         :           :                
+VCCIO6                       : L24       : power  :                   : 2.5V    : 6         :                
+relu_disable                 : L25       : input  : 2.5 V             :         : 6         : N              
+GND                          : L26       : gnd    :                   :         :           :                
+pmem_q[16]                   : L27       : input  : 2.5 V             :         : 6         : N              
+pmem_q[80]                   : L28       : input  : 2.5 V             :         : 6         : N              
+GND                          : L29       : gnd    :                   :         :           :                
+pmem_q[91]                   : L30       : input  : 2.5 V             :         : 6         : N              
+GND                          : M1        : gnd    :                   :         :           :                
+GND                          : M2        : gnd    :                   :         :           :                
+GXB_NC                       : M3        :        :                   :         : QL1       :                
+GXB_NC                       : M4        :        :                   :         : QL1       :                
+VCCL_GXB                     : M5        : power  :                   : 1.2V    :           :                
+GND                          : M6        : gnd    :                   :         :           :                
+VCCA_GXB                     : M7        : power  :                   : 2.5V    :           :                
+VCCD_PLL                     : M8        : power  :                   : 1.2V    :           :                
+VCCINT                       : M9        : power  :                   : 1.2V    :           :                
+GXB_GND*                     : M10       :        :                   :         : 8B        :                
+VCCINT                       : M11       : power  :                   : 1.2V    :           :                
+GND                          : M12       : gnd    :                   :         :           :                
+VCCINT                       : M13       : power  :                   : 1.2V    :           :                
+GND                          : M14       : gnd    :                   :         :           :                
+VCCINT                       : M15       : power  :                   : 1.2V    :           :                
+GND                          : M16       : gnd    :                   :         :           :                
+VCCINT                       : M17       : power  :                   : 1.2V    :           :                
+GND                          : M18       : gnd    :                   :         :           :                
+VCCINT                       : M19       : power  :                   : 1.2V    :           :                
+GND                          : M20       : gnd    :                   :         :           :                
+pmem_q[2]                    : M21       : input  : 2.5 V             :         : 6         : N              
+pmem_q[4]                    : M22       : input  : 2.5 V             :         : 6         : N              
+VCCIO6                       : M23       : power  :                   : 2.5V    : 6         :                
+VCCIO6                       : M24       : power  :                   : 2.5V    : 6         :                
+sfp_out[20]                  : M25       : output : 2.5 V             :         : 6         : N              
+pmem_q[84]                   : M26       : input  : 2.5 V             :         : 6         : N              
+pmem_q[89]                   : M27       : input  : 2.5 V             :         : 6         : N              
+pmem_q[82]                   : M28       : input  : 2.5 V             :         : 6         : N              
+sfp_out[86]                  : M29       : output : 2.5 V             :         : 6         : N              
+sfp_out[102]                 : M30       : output : 2.5 V             :         : 6         : N              
+GXB_GND*                     : N1        :        :                   :         : QL1       :                
+GXB_GND*                     : N2        :        :                   :         : QL1       :                
+GND                          : N3        : gnd    :                   :         :           :                
+GND                          : N4        : gnd    :                   :         :           :                
+VCCH_GXB                     : N5        : power  :                   : 2.5V    :           :                
+GND                          : N6        : gnd    :                   :         :           :                
+VCCL_GXB                     : N7        : power  :                   : 1.2V    :           :                
+VCCINT                       : N8        : power  :                   : 1.2V    :           :                
+GND                          : N9        : gnd    :                   :         :           :                
+VCCINT                       : N10       : power  :                   : 1.2V    :           :                
+GND                          : N11       : gnd    :                   :         :           :                
+VCCINT                       : N12       : power  :                   : 1.2V    :           :                
+GND                          : N13       : gnd    :                   :         :           :                
+VCCINT                       : N14       : power  :                   : 1.2V    :           :                
+GND                          : N15       : gnd    :                   :         :           :                
+VCCINT                       : N16       : power  :                   : 1.2V    :           :                
+GND                          : N17       : gnd    :                   :         :           :                
+VCCINT                       : N18       : power  :                   : 1.2V    :           :                
+GND                          : N19       : gnd    :                   :         :           :                
+VCCINT                       : N20       : power  :                   : 1.2V    :           :                
+sfp_out[110]                 : N21       : output : 2.5 V             :         : 6         : N              
+VCCIO6                       : N22       : power  :                   : 2.5V    : 6         :                
+VCCIO6                       : N23       : power  :                   : 2.5V    : 6         :                
+pmem_q[88]                   : N24       : input  : 2.5 V             :         : 6         : N              
+pmem_q[87]                   : N25       : input  : 2.5 V             :         : 6         : N              
+sfp_out[107]                 : N26       : output : 2.5 V             :         : 6         : N              
+pmem_q[85]                   : N27       : input  : 2.5 V             :         : 6         : N              
+sfp_out[39]                  : N28       : output : 2.5 V             :         : 6         : N              
+sfp_out[69]                  : N29       : output : 2.5 V             :         : 6         : N              
+sfp_out[111]                 : N30       : output : 2.5 V             :         : 6         : N              
+GND                          : P1        : gnd    :                   :         :           :                
+GND                          : P2        : gnd    :                   :         :           :                
+GXB_NC                       : P3        :        :                   :         : QL1       :                
+GXB_NC                       : P4        :        :                   :         : QL1       :                
+GND                          : P5        : gnd    :                   :         :           :                
+VCCL_GXB                     : P6        : power  :                   : 1.2V    :           :                
+VCCD_PLL                     : P7        : power  :                   : 1.2V    :           :                
+GND                          : P8        : gnd    :                   :         :           :                
+VCCINT                       : P9        : power  :                   : 1.2V    :           :                
+GND                          : P10       : gnd    :                   :         :           :                
+VCCINT                       : P11       : power  :                   : 1.2V    :           :                
+GND                          : P12       : gnd    :                   :         :           :                
+VCCINT                       : P13       : power  :                   : 1.2V    :           :                
+GND                          : P14       : gnd    :                   :         :           :                
+VCCINT                       : P15       : power  :                   : 1.2V    :           :                
+GND                          : P16       : gnd    :                   :         :           :                
+VCCINT                       : P17       : power  :                   : 1.2V    :           :                
+GND                          : P18       : gnd    :                   :         :           :                
+VCCINT                       : P19       : power  :                   : 1.2V    :           :                
+GND                          : P20       : gnd    :                   :         :           :                
+acc_shift                    : P21       : input  : 2.5 V             :         : 6         : N              
+VCCIO6                       : P22       : power  :                   : 2.5V    : 6         :                
+GND                          : P23       : gnd    :                   :         :           :                
+VCCIO6                       : P24       : power  :                   : 2.5V    : 6         :                
+sfp_out[64]                  : P25       : output : 2.5 V             :         : 6         : N              
+GND                          : P26       : gnd    :                   :         :           :                
+pmem_q[20]                   : P27       : input  : 2.5 V             :         : 6         : N              
+pmem_q[24]                   : P28       : input  : 2.5 V             :         : 6         : N              
+GND                          : P29       : gnd    :                   :         :           :                
+pmem_q[104]                  : P30       : input  : 2.5 V             :         : 6         : N              
+GXB_GND*                     : R1        :        :                   :         : QL1       :                
+GXB_GND*                     : R2        :        :                   :         : QL1       :                
+GND                          : R3        : gnd    :                   :         :           :                
+GND                          : R4        : gnd    :                   :         :           :                
+GND                          : R5        : gnd    :                   :         :           :                
+VCCA_GXB                     : R6        : power  :                   : 2.5V    :           :                
+GND                          : R7        : gnd    :                   :         :           :                
+VCCA                         : R8        : power  :                   : 2.5V    :           :                
+GND                          : R9        : gnd    :                   :         :           :                
+VCCINT                       : R10       : power  :                   : 1.2V    :           :                
+GND                          : R11       : gnd    :                   :         :           :                
+VCCINT                       : R12       : power  :                   : 1.2V    :           :                
+GND                          : R13       : gnd    :                   :         :           :                
+VCCINT                       : R14       : power  :                   : 1.2V    :           :                
+GND                          : R15       : gnd    :                   :         :           :                
+VCCINT                       : R16       : power  :                   : 1.2V    :           :                
+GND                          : R17       : gnd    :                   :         :           :                
+VCCINT                       : R18       : power  :                   : 1.2V    :           :                
+GND                          : R19       : gnd    :                   :         :           :                
+VCCINT                       : R20       : power  :                   : 1.2V    :           :                
+GND                          : R21       : gnd    :                   :         :           :                
+VCCIO6                       : R22       : power  :                   : 2.5V    : 6         :                
+VCCIO6                       : R23       : power  :                   : 2.5V    : 6         :                
+pmem_q[27]                   : R24       : input  : 2.5 V             :         : 6         : N              
+pmem_q[97]                   : R25       : input  : 2.5 V             :         : 6         : N              
+pmem_q[100]                  : R26       : input  : 2.5 V             :         : 6         : N              
+pmem_q[21]                   : R27       : input  : 2.5 V             :         : 6         : N              
+sfp_out[94]                  : R28       : output : 2.5 V             :         : 6         : N              
+pmem_q[7]                    : R29       : input  : 2.5 V             :         : 6         : N              
+pmem_q[10]                   : R30       : input  : 2.5 V             :         : 6         : N              
+GND                          : T1        : gnd    :                   :         :           :                
+GND                          : T2        : gnd    :                   :         :           :                
+GXB_NC                       : T3        :        :                   :         : QL0       :                
+GXB_NC                       : T4        :        :                   :         : QL0       :                
+GND                          : T5        : gnd    :                   :         :           :                
+VCCL_GXB                     : T6        : power  :                   : 1.2V    :           :                
+GND                          : T7        : gnd    :                   :         :           :                
+VCCA                         : T8        : power  :                   : 2.5V    :           :                
+VCCINT                       : T9        : power  :                   : 1.2V    :           :                
+GND                          : T10       : gnd    :                   :         :           :                
+VCCINT                       : T11       : power  :                   : 1.2V    :           :                
+GND                          : T12       : gnd    :                   :         :           :                
+VCCINT                       : T13       : power  :                   : 1.2V    :           :                
+GND                          : T14       : gnd    :                   :         :           :                
+VCCINT                       : T15       : power  :                   : 1.2V    :           :                
+GND                          : T16       : gnd    :                   :         :           :                
+VCCINT                       : T17       : power  :                   : 1.2V    :           :                
+GND                          : T18       : gnd    :                   :         :           :                
+VCCINT                       : T19       : power  :                   : 1.2V    :           :                
+GND                          : T20       : gnd    :                   :         :           :                
+sfp_out[19]                  : T21       : output : 2.5 V             :         : 5         : N              
+GND                          : T22       : gnd    :                   :         :           :                
+pmem_q[17]                   : T23       : input  : 2.5 V             :         : 5         : N              
+pmem_q[18]                   : T24       : input  : 2.5 V             :         : 5         : N              
+sfp_out[29]                  : T25       : output : 2.5 V             :         : 5         : N              
+pmem_q[1]                    : T26       : input  : 2.5 V             :         : 5         : N              
+pmem_q[3]                    : T27       : input  : 2.5 V             :         : 5         : N              
+pmem_q[38]                   : T28       : input  : 2.5 V             :         : 6         : N              
+GND+                         : T29       :        :                   :         : 6         :                
+GND+                         : T30       :        :                   :         : 6         :                
+GXB_GND*                     : U1        :        :                   :         : QL0       :                
+GXB_GND*                     : U2        :        :                   :         : QL0       :                
+GND                          : U3        : gnd    :                   :         :           :                
+GND                          : U4        : gnd    :                   :         :           :                
+GND                          : U5        : gnd    :                   :         :           :                
+VCCH_GXB                     : U6        : power  :                   : 2.5V    :           :                
+VCCD_PLL                     : U7        : power  :                   : 1.2V    :           :                
+VCCINT                       : U8        : power  :                   : 1.2V    :           :                
+GND                          : U9        : gnd    :                   :         :           :                
+VCCINT                       : U10       : power  :                   : 1.2V    :           :                
+GND                          : U11       : gnd    :                   :         :           :                
+VCCINT                       : U12       : power  :                   : 1.2V    :           :                
+GND                          : U13       : gnd    :                   :         :           :                
+VCCINT                       : U14       : power  :                   : 1.2V    :           :                
+GND                          : U15       : gnd    :                   :         :           :                
+VCCINT                       : U16       : power  :                   : 1.2V    :           :                
+GND                          : U17       : gnd    :                   :         :           :                
+VCCINT                       : U18       : power  :                   : 1.2V    :           :                
+GND                          : U19       : gnd    :                   :         :           :                
+VCCINT                       : U20       : power  :                   : 1.2V    :           :                
+sfp_out[5]                   : U21       : output : 2.5 V             :         : 5         : N              
+VCCIO5                       : U22       : power  :                   : 2.5V    : 5         :                
+GND                          : U23       : gnd    :                   :         :           :                
+VCCIO5                       : U24       : power  :                   : 2.5V    : 5         :                
+sfp_out[9]                   : U25       : output : 2.5 V             :         : 5         : N              
+GND                          : U26       : gnd    :                   :         :           :                
+pmem_q[19]                   : U27       : input  : 2.5 V             :         : 5         : N              
+pmem_q[116]                  : U28       : input  : 2.5 V             :         : 5         : N              
+GND                          : U29       : gnd    :                   :         :           :                
+pmem_q[26]                   : U30       : input  : 2.5 V             :         : 5         : N              
+GND                          : V1        : gnd    :                   :         :           :                
+GND                          : V2        : gnd    :                   :         :           :                
+GXB_NC                       : V3        :        :                   :         : QL0       :                
+GXB_NC                       : V4        :        :                   :         : QL0       :                
+VCCL_GXB                     : V5        : power  :                   : 1.2V    :           :                
+GND                          : V6        : gnd    :                   :         :           :                
+VCCA_GXB                     : V7        : power  :                   : 2.5V    :           :                
+GND                          : V8        : gnd    :                   :         :           :                
+VCCINT                       : V9        : power  :                   : 1.2V    :           :                
+GND                          : V10       : gnd    :                   :         :           :                
+GXB_GND*                     : V11       :        :                   :         : 3B        :                
+GXB_GND*                     : V12       :        :                   :         : 3B        :                
+VCCINT                       : V13       : power  :                   : 1.2V    :           :                
+GND                          : V14       : gnd    :                   :         :           :                
+GXB_GND*                     : V15       :        :                   :         : 3A        :                
+GND                          : V16       : gnd    :                   :         :           :                
+VCCINT                       : V17       : power  :                   : 1.2V    :           :                
+GND                          : V18       : gnd    :                   :         :           :                
+VCCINT                       : V19       : power  :                   : 1.2V    :           :                
+GND                          : V20       : gnd    :                   :         :           :                
+sfp_out[14]                  : V21       : output : 2.5 V             :         : 5         : N              
+VCCIO5                       : V22       : power  :                   : 2.5V    : 5         :                
+VCCIO5                       : V23       : power  :                   : 2.5V    : 5         :                
+GND                          : V24       : gnd    :                   :         :           :                
+sfp_out[85]                  : V25       : output : 2.5 V             :         : 5         : N              
+sfp_out[7]                   : V26       : output : 2.5 V             :         : 5         : N              
+pmem_q[23]                   : V27       : input  : 2.5 V             :         : 5         : N              
+pmem_q[98]                   : V28       : input  : 2.5 V             :         : 5         : N              
+inst[33]                     : V29       : input  : 2.5 V             :         : 5         : N              
+pmem_q[0]                    : V30       : input  : 2.5 V             :         : 5         : N              
+GXB_GND*                     : W1        :        :                   :         : QL0       :                
+GXB_GND*                     : W2        :        :                   :         : QL0       :                
+GND                          : W3        : gnd    :                   :         :           :                
+GND                          : W4        : gnd    :                   :         :           :                
+GND                          : W5        : gnd    :                   :         :           :                
+GND                          : W6        : gnd    :                   :         :           :                
+VCCH_GXB                     : W7        : power  :                   : 2.5V    :           :                
+VCCINT                       : W8        : power  :                   : 1.2V    :           :                
+GND                          : W9        : gnd    :                   :         :           :                
+VCCINT                       : W10       : power  :                   : 1.2V    :           :                
+GXB_GND*                     : W11       :        :                   :         : 3B        :                
+GXB_GND*                     : W12       :        :                   :         : 3B        :                
+GND                          : W13       : gnd    :                   :         :           :                
+VCCINT                       : W14       : power  :                   : 1.2V    :           :                
+clk                          : W15       : input  : 2.5 V             :         : 3A        : N              
+VCC_CLKIN3A                  : W16       : power  :                   : 2.5V    : 3A        :                
+GND                          : W17       : gnd    :                   :         :           :                
+VCCINT                       : W18       : power  :                   : 1.2V    :           :                
+GND                          : W19       : gnd    :                   :         :           :                
+VCCINT                       : W20       : power  :                   : 1.2V    :           :                
+GND                          : W21       : gnd    :                   :         :           :                
+VCCIO5                       : W22       : power  :                   : 2.5V    : 5         :                
+VCCIO5                       : W23       : power  :                   : 2.5V    : 5         :                
+VCCIO5                       : W24       : power  :                   : 2.5V    : 5         :                
+pmem_q[22]                   : W25       : input  : 2.5 V             :         : 5         : N              
+sfp_out[8]                   : W26       : output : 2.5 V             :         : 5         : N              
+sfp_out[77]                  : W27       : output : 2.5 V             :         : 5         : N              
+pmem_q[25]                   : W28       : input  : 2.5 V             :         : 5         : N              
+pmem_q[11]                   : W29       : input  : 2.5 V             :         : 5         : N              
+sfp_out[71]                  : W30       : output : 2.5 V             :         : 5         : N              
+GND                          : Y1        : gnd    :                   :         :           :                
+GND                          : Y2        : gnd    :                   :         :           :                
+GXB_NC                       : Y3        :        :                   :         : QL0       :                
+GXB_NC                       : Y4        :        :                   :         : QL0       :                
+VCCL_GXB                     : Y5        : power  :                   : 1.2V    :           :                
+VCCA_GXB                     : Y6        : power  :                   : 2.5V    :           :                
+VCCD_PLL                     : Y7        : power  :                   : 1.2V    :           :                
+VCCD_PLL                     : Y8        : power  :                   : 1.2V    :           :                
+GND                          : Y9        : gnd    :                   :         :           :                
+GND                          : Y10       : gnd    :                   :         :           :                
+VCCINT                       : Y11       : power  :                   : 1.2V    :           :                
+VCC_CLKIN3B                  : Y12       : power  :                   : 2.5V    : 3B        :                
+VCCINT                       : Y13       : power  :                   : 1.2V    :           :                
+GND                          : Y14       : gnd    :                   :         :           :                
+VCCINT                       : Y15       : power  :                   : 1.2V    :           :                
+GND                          : Y16       : gnd    :                   :         :           :                
+ofifo_out[13]                : Y17       : output : 2.5 V             :         : 4         : N              
+ofifo_out[48]                : Y18       : output : 2.5 V             :         : 4         : N              
+ofifo_out[57]                : Y19       : output : 2.5 V             :         : 4         : N              
+pmem_q[15]                   : Y20       : input  : 2.5 V             :         : 4         : N              
+pmem_q[12]                   : Y21       : input  : 2.5 V             :         : 4         : N              
+sfp_out[90]                  : Y22       : output : 2.5 V             :         : 5         : N              
+GND                          : Y23       : gnd    :                   :         :           :                
+VCCIO5                       : Y24       : power  :                   : 2.5V    : 5         :                
+pmem_q[109]                  : Y25       : input  : 2.5 V             :         : 5         : N              
+GND                          : Y26       : gnd    :                   :         :           :                
+sfp_out[31]                  : Y27       : output : 2.5 V             :         : 5         : N              
+sfp_out[108]                 : Y28       : output : 2.5 V             :         : 5         : N              
+GND                          : Y29       : gnd    :                   :         :           :                
+sfp_out[70]                  : Y30       : output : 2.5 V             :         : 5         : N              

@@ -1,0 +1,151 @@
+Flow report for bw_mult
+Tue Dec  1 21:06:52 2026
+Quartus Prime Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+  8. Flow Messages
+  9. Flow Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2019  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Flow Summary                                                                     ;
++------------------------------------+---------------------------------------------+
+; Flow Status                        ; Successful - Tue Dec  1 21:06:52 2026       ;
+; Quartus Prime Version              ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition ;
+; Revision Name                      ; bw_mult                                     ;
+; Top-level Entity Name              ; corelet                                     ;
+; Family                             ; Cyclone IV GX                               ;
+; Device                             ; EP4CGX150DF31I7AD                           ;
+; Timing Models                      ; Final                                       ;
+; Total logic elements               ; 19,466 / 149,760 ( 13 % )                   ;
+;     Total combinational functions  ; 12,344 / 149,760 ( 8 % )                    ;
+;     Dedicated logic registers      ; 15,324 / 149,760 ( 10 % )                   ;
+; Total registers                    ; 15324                                       ;
+; Total pins                         ; 456 / 508 ( 90 % )                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 21 / 6,635,520 ( < 1 % )                    ;
+; Embedded Multiplier 9-bit elements ; 0 / 720 ( 0 % )                             ;
+; Total GXB Receiver Channel PCS     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Receiver Channel PMA     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PCS  ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PMA  ; 0 / 8 ( 0 % )                               ;
+; Total PLLs                         ; 0 / 8 ( 0 % )                               ;
++------------------------------------+---------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/01/2026 20:51:03 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; bw_mult             ;
++-------------------+---------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                ;
++--------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
+; Assignment Name                      ; Value                                  ; Default Value ; Entity Name ; Section Id                        ;
++--------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
+; COMPILER_SIGNATURE_ID                ; 92711200375687.179618706327418         ; --            ; --          ; --                                ;
+; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_timing           ;
+; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_boundary_scan    ;
+; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_signal_integrity ;
+; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_symbol           ;
+; EDA_OUTPUT_DATA_FORMAT               ; Verilog Hdl                            ; --            ; --          ; eda_simulation                    ;
+; EDA_SIMULATION_TOOL                  ; ModelSim-Altera (Verilog)              ; <None>        ; --          ; --                                ;
+; EDA_TIME_SCALE                       ; 1 ps                                   ; --            ; --          ; eda_simulation                    ;
+; FITTER_EFFORT                        ; Standard Fit                           ; Auto Fit      ; --          ; --                                ;
+; MAX_CORE_JUNCTION_TEMP               ; 100                                    ; --            ; --          ; --                                ;
+; MIN_CORE_JUNCTION_TEMP               ; -40                                    ; --            ; --          ; --                                ;
+; MUX_RESTRUCTURE                      ; Off                                    ; Auto          ; --          ; --                                ;
+; NOMINAL_CORE_SUPPLY_VOLTAGE          ; 1.2V                                   ; --            ; --          ; --                                ;
+; OPTIMIZATION_MODE                    ; Aggressive Performance                 ; Balanced      ; --          ; --                                ;
+; PARTITION_COLOR                      ; -- (Not supported for targeted family) ; --            ; corelet     ; Top                               ;
+; PARTITION_FITTER_PRESERVATION_LEVEL  ; -- (Not supported for targeted family) ; --            ; corelet     ; Top                               ;
+; PARTITION_NETLIST_TYPE               ; -- (Not supported for targeted family) ; --            ; corelet     ; Top                               ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC       ; On                                     ; Off           ; --          ; --                                ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING ; On                                     ; Off           ; --          ; --                                ;
+; PLACEMENT_EFFORT_MULTIPLIER          ; 4.0                                    ; 1.0           ; --          ; --                                ;
+; POWER_BOARD_THERMAL_MODEL            ; None (CONSERVATIVE)                    ; --            ; --          ; --                                ;
+; POWER_PRESET_COOLING_SOLUTION        ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --            ; --          ; --                                ;
+; PROJECT_OUTPUT_DIRECTORY             ; output_files                           ; --            ; --          ; --                                ;
+; ROUTER_TIMING_OPTIMIZATION_LEVEL     ; MAXIMUM                                ; Normal        ; --          ; --                                ;
+; TOP_LEVEL_ENTITY                     ; corelet                                ; bw_mult       ; --          ; --                                ;
++--------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                        ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis ; 00:01:33     ; 1.0                     ; 1523 MB             ; 00:01:48                           ;
+; Fitter               ; 00:06:49     ; 1.1                     ; 2246 MB             ; 00:13:16                           ;
+; Timing Analyzer      ; 00:00:19     ; 1.6                     ; 1339 MB             ; 00:00:22                           ;
+; Power Analyzer       ; 00:00:02     ; 1.0                     ; 1251 MB             ; 00:00:02                           ;
+; Assembler            ; 00:00:11     ; 1.0                     ; 1091 MB             ; 00:00:11                           ;
+; Power Analyzer       ; 00:00:35     ; 1.1                     ; 1698 MB             ; 00:00:37                           ;
+; Total                ; 00:09:29     ; --                      ; --                  ; 00:16:16                           ;
++----------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                             ;
++----------------------+-----------------------+--------------+--------------+----------------+
+; Module Name          ; Machine Hostname      ; OS Name      ; OS Version   ; Processor type ;
++----------------------+-----------------------+--------------+--------------+----------------+
+; Analysis & Synthesis ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
+; Fitter               ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
+; Timing Analyzer      ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
+; Power Analyzer       ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
+; Assembler            ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
+; Power Analyzer       ; ieng6-ece-05.ucsd.edu ; CentOS Linux ; CentOS Linux ; x86_64         ;
++----------------------+-----------------------+--------------+--------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off bw_mult -c bw_mult
+quartus_fit --read_settings_files=on --write_settings_files=off bw_mult -c bw_mult
+quartus_sta bw_mult -c bw_mult
+quartus_pow --read_settings_files=on --write_settings_files=off bw_mult -c bw_mult
+quartus_asm --read_settings_files=on --write_settings_files=off bw_mult -c bw_mult
+quartus_pow --read_settings_files=on --write_settings_files=off bw_mult -c bw_mult
+
+
+
