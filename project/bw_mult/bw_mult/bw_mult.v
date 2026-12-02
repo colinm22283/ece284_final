@@ -58,20 +58,20 @@ module bw_mult_m (
 	assign valid[0] = valid_i;
 	assign unsigned_d[0] = {b_unsigned_i, a_unsigned_i};
 	genvar _gv_i_1;
+	genvar _gv_j_1;
 	generate
-		for (_gv_i_1 = 0; _gv_i_1 < (WIDTH - 1); _gv_i_1 = _gv_i_1 + 1) begin : genblk1
+		for (_gv_i_1 = 0; _gv_i_1 < (WIDTH - 1); _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_1
 			localparam i = _gv_i_1;
 			assign unsigned_d[i + 1] = unsigned_q[i];
 		end
 	endgenerate
 	assign y_o[WIDTH - 1:0] = OUTPUT_GEN[WIDTH - 1].y_q;
-	genvar _gv_i_2;
 	generate
-		for (_gv_i_2 = 0; _gv_i_2 < WIDTH; _gv_i_2 = _gv_i_2 + 1) begin : genblk2
-			localparam i = _gv_i_2;
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_2
+			localparam i = _gv_i_1;
 			reg valid_q;
 			reg valid_d;
-			if (STAGES[i]) begin : genblk1
+			if (STAGES[i]) begin : I_HATE_QUARTUS_3
 				assign ready[i] = ready[i + 1] || !valid_q;
 				assign valid[i + 1] = valid_q;
 				always @(*) begin
@@ -89,71 +89,62 @@ module bw_mult_m (
 					else
 						valid_q <= valid_d;
 			end
-			else begin : genblk1
+			else begin : I_HATE_QUARTUS_4
 				assign ready[i] = ready[i + 1];
 				assign valid[i + 1] = valid[i];
 			end
 		end
-	endgenerate
-	genvar _gv_i_3;
-	generate
-		for (_gv_i_3 = 0; _gv_i_3 < WIDTH; _gv_i_3 = _gv_i_3 + 1) begin : INPUT_GEN
-			localparam i = _gv_i_3;
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : INPUT_GEN
+			localparam i = _gv_i_1;
 			reg [WIDTH - 1:0] a_q;
 			wire [WIDTH - 1:0] a_d;
 			reg [(WIDTH - i) - 1:0] b_q;
 			wire [(WIDTH - i) - 1:0] b_d;
-			if (i == 0) begin : genblk1
+			if (i == 0) begin : I_HATE_QUARTUS_5
 				assign a_d = a_i;
 				assign b_d = b_i;
 			end
-			else begin : genblk1
+			else begin : I_HATE_QUARTUS_6
 				assign a_d = INPUT_GEN[i - 1].a_q;
 				assign b_d = INPUT_GEN[i - 1].b_q[WIDTH - i:1];
 			end
-			if (STAGES[i]) begin : genblk2
+			if (STAGES[i]) begin : I_HATE_QUARTUS_7
 				always @(posedge clk_i)
 					if (ready[i] && valid[i]) begin
 						a_q <= a_d;
 						b_q <= b_d;
 					end
 			end
-			else begin : genblk2
+			else begin : I_HATE_QUARTUS_8
 				wire [WIDTH:1] sv2v_tmp_61209;
 				assign sv2v_tmp_61209 = a_d;
 				always @(*) a_q = sv2v_tmp_61209;
-				wire [WIDTH - _gv_i_3:1] sv2v_tmp_7685A;
+				wire [WIDTH - _gv_i_1:1] sv2v_tmp_7685A;
 				assign sv2v_tmp_7685A = b_d;
 				always @(*) b_q = sv2v_tmp_7685A;
 			end
 		end
-	endgenerate
-	genvar _gv_i_4;
-	generate
-		for (_gv_i_4 = 0; _gv_i_4 < WIDTH; _gv_i_4 = _gv_i_4 + 1) begin : OUTPUT_GEN
-			localparam i = _gv_i_4;
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : OUTPUT_GEN
+			localparam i = _gv_i_1;
 			reg [i:0] y_q;
 			wire [i:0] y_d;
-			if (i != 0) begin : genblk1
+			if (i != 0) begin : I_HATE_QUARTUS_9
 				assign y_d[i - 1:0] = OUTPUT_GEN[i - 1].y_q;
 			end
-			if (STAGES[i]) begin : genblk2
+			if (STAGES[i]) begin : I_HATE_QUARTUS_10
 				always @(posedge clk_i)
 					if (ready[i] && valid[i])
 						y_q <= y_d;
 			end
-			else begin : genblk2
-				wire [(_gv_i_4 >= 0 ? _gv_i_4 + 1 : 1 - _gv_i_4):1] sv2v_tmp_E3941;
+			else begin : I_HATE_QUARTUS_11
+				wire [(_gv_i_1 >= 0 ? _gv_i_1 + 1 : 1 - _gv_i_1):1] sv2v_tmp_E3941;
 				assign sv2v_tmp_E3941 = y_d;
 				always @(*) y_q = sv2v_tmp_E3941;
 			end
 		end
-	endgenerate
-	genvar _gv_i_5;
-	generate
-		for (_gv_i_5 = 0; _gv_i_5 < WIDTH; _gv_i_5 = _gv_i_5 + 1) begin : genblk5
-			localparam i = _gv_i_5;
-			if (STAGES[i]) begin : genblk1
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_12
+			localparam i = _gv_i_1;
+			if (STAGES[i]) begin : I_HATE_QUARTUS_13
 				always @(posedge clk_i)
 					if (ready[i] && valid[i]) begin
 						ands_q[i] <= ands_d[i];
@@ -162,7 +153,7 @@ module bw_mult_m (
 						unsigned_q[i] <= unsigned_d[i];
 					end
 			end
-			else begin : genblk1
+			else begin : I_HATE_QUARTUS_14
 				wire [WIDTH:1] sv2v_tmp_0D881;
 				assign sv2v_tmp_0D881 = ands_d[i];
 				always @(*) ands_q[i] = sv2v_tmp_0D881;
@@ -177,11 +168,8 @@ module bw_mult_m (
 				always @(*) unsigned_q[i] = sv2v_tmp_FCE42;
 			end
 		end
-	endgenerate
-	genvar _gv_i_6;
-	generate
-		for (_gv_i_6 = 0; _gv_i_6 < WIDTH; _gv_i_6 = _gv_i_6 + 1) begin : genblk6
-			localparam i = _gv_i_6;
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_15
+			localparam i = _gv_i_1;
 			wire b;
 			assign b = INPUT_GEN[i].b_d[0];
 			always @(*) begin : sv2v_autoblock_1
@@ -191,7 +179,7 @@ module bw_mult_m (
 				for (j = 0; j < WIDTH; j = j + 1)
 					begin : sv2v_autoblock_2
 						reg a;
-						assign a = INPUT_GEN[i].a_d[j];
+						a = INPUT_GEN[i].a_d[j];
 						if (i == (WIDTH - 1)) begin
 							if (j == (WIDTH - 1)) begin
 								if (unsigned_d[i][1]) begin
@@ -221,19 +209,15 @@ module bw_mult_m (
 					end
 			end
 		end
-	endgenerate
-	genvar _gv_i_7;
-	generate
-		for (_gv_i_7 = 0; _gv_i_7 < WIDTH; _gv_i_7 = _gv_i_7 + 1) begin : genblk7
-			localparam i = _gv_i_7;
-			genvar _gv_j_1;
-			for (_gv_j_1 = 0; _gv_j_1 < (WIDTH - 1); _gv_j_1 = _gv_j_1 + 1) begin : genblk1
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_16
+			localparam i = _gv_i_1;
+			for (_gv_j_1 = 0; _gv_j_1 < (WIDTH - 1); _gv_j_1 = _gv_j_1 + 1) begin : I_HATE_QUARTUS_17
 				localparam j = _gv_j_1;
-				if (i == 0) begin : genblk1
+				if (i == 0) begin : I_HATE_QUARTUS_1
 					assign sums_d[i][j] = ands_d[i][j];
 					assign carries_d[i][j] = (j == (WIDTH - 2) ? ^unsigned_d[0] : 1'b0);
 				end
-				else begin : genblk1
+				else begin : I_HATE_QUARTUS_2
 					full_adder_m fa(
 						.a_i(sums_q[i - 1][j + 1]),
 						.b_i(carries_q[i - 1][j]),
@@ -245,18 +229,12 @@ module bw_mult_m (
 			end
 			assign sums_d[i][WIDTH - 1] = ands_d[i][WIDTH - 1];
 		end
-	endgenerate
-	genvar _gv_i_8;
-	generate
-		for (_gv_i_8 = 0; _gv_i_8 < WIDTH; _gv_i_8 = _gv_i_8 + 1) begin : genblk8
-			localparam i = _gv_i_8;
+		for (_gv_i_1 = 0; _gv_i_1 < WIDTH; _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_18
+			localparam i = _gv_i_1;
 			assign OUTPUT_GEN[i].y_d[i] = sums_d[i][0];
 		end
-	endgenerate
-	genvar _gv_i_9;
-	generate
-		for (_gv_i_9 = 0; _gv_i_9 < (WIDTH - 1); _gv_i_9 = _gv_i_9 + 1) begin : genblk9
-			localparam i = _gv_i_9;
+		for (_gv_i_1 = 0; _gv_i_1 < (WIDTH - 1); _gv_i_1 = _gv_i_1 + 1) begin : I_HATE_QUARTUS_19
+			localparam i = _gv_i_1;
 			full_adder_m fa(
 				.a_i(sums_q[WIDTH - 1][i + 1]),
 				.b_i(carries_q[WIDTH - 1][i]),
